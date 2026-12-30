@@ -40,17 +40,21 @@ phishing-guard/
 ## Windows PowerShell Quick Start
 
 ```powershell
-Set-Location D:\cehpoint_assess\phishing-guard
+# From the repository root (phishing-guard/)
+# Activate your virtual environment (or use your local Python interpreter)
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r backend\requirements.txt
 
 # Train models from public datasets placed in ml\datasets\
-C:\Users\ramas\Downloads\python.exe -m ml.training.train --benign-max-rows 2000
+python -m ml.training.train --benign-max-rows 2000
 
 # Run tests
-C:\Users\ramas\Downloads\python.exe -m pytest backend\tests -v
+python -m pytest backend\tests -v
 
 # Start FastAPI server
-Set-Location D:\cehpoint_assess\phishing-guard\backend
-C:\Users\ramas\Downloads\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+Set-Location backend
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 ## API Endpoints

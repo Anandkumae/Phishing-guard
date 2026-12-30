@@ -57,6 +57,15 @@ class DatasetBuildResult:
     manifest: Dict[str, object]
 
 
+def _display_path(path: Path) -> str:
+    """Return a repo-relative POSIX path to avoid leaking local filesystem directories."""
+    resolved = path.resolve()
+    try:
+        return resolved.relative_to(PROJECT_ROOT.resolve()).as_posix()
+    except ValueError:
+        return path.name
+
+
 def _file_collection_date(path: Path, explicit_date: Optional[str] = None) -> str:
     if explicit_date:
         return explicit_date
@@ -152,7 +161,7 @@ def load_phishtank_csv(
     stats = SourceStats(
         source_name="phishtank",
         source_type="csv",
-        file_path=str(path),
+        file_path=_display_path(path),
         label=1,
         collected_at=_file_collection_date(path, collected_at),
     )
@@ -204,7 +213,7 @@ def load_openphish_txt(
     stats = SourceStats(
         source_name=source_name,
         source_type="txt",
-        file_path=str(path),
+        file_path=_display_path(path),
         label=label,
         collected_at=_file_collection_date(path, collected_at),
     )
@@ -238,7 +247,7 @@ def load_benign_top_sites(
     stats = SourceStats(
         source_name=source_name,
         source_type=suffix.lstrip(".") or "txt",
-        file_path=str(path),
+        file_path=_display_path(path),
         label=0,
         collected_at=_file_collection_date(path, collected_at),
     )
@@ -302,7 +311,7 @@ def load_labeled_csv(
     stats = SourceStats(
         source_name=src,
         source_type="csv",
-        file_path=str(path),
+        file_path=_display_path(path),
         label=None,
         collected_at=_file_collection_date(path, collected_at),
     )

@@ -100,7 +100,7 @@
       {
         "source_name": "phishtank",
         "source_type": "csv",
-        "file_path": "D:\\cehpoint_assess\\phishing-guard\\ml\\datasets\\phishtank_online_valid.csv",
+        "file_path": "ml/datasets/phishtank_online_valid.csv",
         "label": 1,
         "collected_at": "2026-12-29",
         "raw_rows": 40100,
@@ -113,7 +113,7 @@
       {
         "source_name": "openphish",
         "source_type": "txt",
-        "file_path": "D:\\cehpoint_assess\\phishing-guard\\ml\\datasets\\openphish_feed.txt",
+        "file_path": "ml/datasets/openphish_feed.txt",
         "label": 1,
         "collected_at": "2026-12-29",
         "raw_rows": 300,
@@ -126,7 +126,7 @@
       {
         "source_name": "tranco_top1m",
         "source_type": "csv",
-        "file_path": "D:\\cehpoint_assess\\phishing-guard\\ml\\datasets\\tranco_top1m.csv",
+        "file_path": "ml/datasets/tranco_top1m.csv",
         "label": 0,
         "collected_at": "2026-12-29",
         "raw_rows": 40000,
