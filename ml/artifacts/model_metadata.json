@@ -1,0 +1,109 @@
+{
+  "model_name": "hist_gradient_boosting",
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-29T10:12:33.378293+00:00",
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "path_depth",
+    "query_length",
+    "query_param_count",
+    "subdomain_count",
+    "dot_count",
+    "hyphen_count",
+    "digit_count",
+    "digit_ratio",
+    "has_https",
+    "has_http",
+    "has_ip",
+    "has_at_symbol",
+    "has_double_slash_in_path",
+    "has_port",
+    "non_standard_port",
+    "url_entropy",
+    "hostname_entropy",
+    "suspicious_token_count",
+    "special_char_count",
+    "has_punycode",
+    "has_non_ascii",
+    "tld_length",
+    "tld_is_suspicious",
+    "tld_is_common_legit",
+    "is_url_shortener",
+    "brand_exact_in_subdomain",
+    "brand_min_edit_distance",
+    "brand_max_similarity",
+    "brand_similarity_risk",
+    "longest_token_length",
+    "has_prefix_suffix_hyphen_in_domain"
+  ],
+  "feature_count": 34,
+  "preprocessing": {
+    "imputer_strategy": "median",
+    "offline_only": true,
+    "deduplicate_near": true
+  },
+  "threshold": 0.5,
+  "split_strategy": "StratifiedGroupKFold(n_splits=5, group=registrable_domain)",
+  "train_test_domain_overlap": 0,
+  "random_state": 42,
+  "dataset_manifest": {
+    "created_at": "2026-12-29T10:10:31.320837+00:00",
+    "label_definitions": {
+      "0": "legitimate",
+      "1": "phishing"
+    },
+    "raw_accepted_records": 80394,
+    "conflicting_label_rows_removed": 2,
+    "exact_duplicates_removed": 79,
+    "near_duplicates_removed": 2876,
+    "final_records": 77437,
+    "unique_registrable_domains": 43192,
+    "class_distribution": {
+      "0": 39995,
+      "1": 37442
+    },
+    "sources": [
+      {
+        "source_name": "phishtank",
+        "source_type": "csv",
+        "file_path": "D:\\cehpoint_assess\\phishing-guard\\ml\\datasets\\phishtank_online_valid.csv",
+        "label": 1,
+        "collected_at": "2026-12-29",
+        "raw_rows": 40100,
+        "accepted_rows": 40094,
+        "malformed_rows": 6,
+        "missing_url_rows": 0,
+        "invalid_label_rows": 0,
+        "notes": []
+      },
+      {
+        "source_name": "openphish",
+        "source_type": "txt",
+        "file_path": "D:\\cehpoint_assess\\phishing-guard\\ml\\datasets\\openphish_feed.txt",
+        "label": 1,
+        "collected_at": "2026-12-29",
+        "raw_rows": 300,
+        "accepted_rows": 300,
+        "malformed_rows": 0,
+        "missing_url_rows": 0,
+        "invalid_label_rows": 0,
+        "notes": []
+      },
+      {
+        "source_name": "tranco_top1m",
+        "source_type": "csv",
+        "file_path": "D:\\cehpoint_assess\\phishing-guard\\ml\\datasets\\tranco_top1m.csv",
+        "label": 0,
+        "collected_at": "2026-12-29",
+        "raw_rows": 40000,
+        "accepted_rows": 40000,
+        "malformed_rows": 0,
+        "missing_url_rows": 0,
+        "invalid_label_rows": 0,
+        "notes": []
+      }
+    ]
+  }
+}

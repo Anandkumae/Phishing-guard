@@ -1,0 +1,11 @@
+/* Day 1 placeholder stylesheet */
+body {
+  font-family: system-ui, sans-serif;
+  width: 260px;
+  margin: 0;
+  padding: 12px;
+}
+h1 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}

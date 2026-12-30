@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: phishing-guard-postgres
+    environment:
+      POSTGRES_DB: phishing_guard
+      POSTGRES_USER: phishing_guard
+      POSTGRES_PASSWORD: phishing_guard
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U phishing_guard -d phishing_guard"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

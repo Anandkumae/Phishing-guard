@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+ml/datasets/*.csv
+ml/datasets/*.txt
+ml/datasets/*.zip
+ml/datasets/processed/
+ml/artifacts/*.joblib
+*.egg-info/
