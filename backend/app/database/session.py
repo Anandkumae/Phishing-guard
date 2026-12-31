@@ -1,7 +1,6 @@
 """PostgreSQL-ready SQLAlchemy 2.0 database session management.
 
-Day 1 note: The prediction API does not require a running PostgreSQL instance
-unless ENABLE_DB_LOGGING=true is set.
+Supports both PostgreSQL (production/docker-compose) and SQLite (tests/local dev).
 """
 
 from collections.abc import Generator
@@ -19,19 +18,22 @@ class Base(DeclarativeBase):
 
 _engine: Optional[Engine] = None
 _session_factory: Optional[sessionmaker[Session]] = None
+_engine_url: Optional[str] = None
 
 
-def get_engine() -> Engine:
-    """Lazily initialize the SQLAlchemy engine using DATABASE_URL."""
-    global _engine, _session_factory
-    if _engine is None:
-        settings = get_settings()
+def get_engine(database_url: Optional[str] = None) -> Engine:
+    """Lazily initialize (or recreate when URL changes) the SQLAlchemy engine."""
+    global _engine, _session_factory, _engine_url
+    target_url = database_url or get_settings().database_url
+    if _engine is None or _engine_url != target_url:
+        if _engine is not None:
+            _engine.dispose()
         connect_args = {}
-        if settings.database_url.startswith("sqlite"):
+        if target_url.startswith("sqlite"):
             connect_args["check_same_thread"] = False
         _engine = create_engine(
-            settings.database_url,
-            pool_pre_ping=True,
+            target_url,
+            pool_pre_ping=not target_url.startswith("sqlite"),
             future=True,
             connect_args=connect_args,
         )
@@ -41,7 +43,15 @@ def get_engine() -> Engine:
             autoflush=False,
             expire_on_commit=False,
         )
+        _engine_url = target_url
     return _engine
+
+
+def create_session(database_url: Optional[str] = None) -> Session:
+    """Create a standalone SQLAlchemy session bound to the configured engine."""
+    get_engine(database_url)
+    assert _session_factory is not None
+    return _session_factory()
 
 
 def get_db() -> Generator[Session, None, None]:
@@ -56,9 +66,18 @@ def get_db() -> Generator[Session, None, None]:
         db.close()
 
 
-def init_db() -> None:
+def init_db(database_url: Optional[str] = None) -> None:
     """Create database tables if they do not exist (use Alembic in production)."""
-    # Import models so metadata is populated before create_all.
-    from app.models import scan_log  # noqa: F401
+    import app.models  # noqa: F401  # populate Base.metadata
 
-    Base.metadata.create_all(bind=get_engine())
+    Base.metadata.create_all(bind=get_engine(database_url))
+
+
+def reset_engine() -> None:
+    """Dispose cached engine/factory (used in tests)."""
+    global _engine, _session_factory, _engine_url
+    if _engine is not None:
+        _engine.dispose()
+    _engine = None
+    _session_factory = None
+    _engine_url = None

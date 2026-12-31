@@ -1,0 +1,1374 @@
+{
+  "selected_model": "hgb_scheme_agnostic_32",
+  "model_version": "2.0.0",
+  "trained_at": "2026-12-31T08:01:13.964275+00:00",
+  "feature_count": 32,
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "path_depth",
+    "query_length",
+    "query_param_count",
+    "subdomain_count",
+    "dot_count",
+    "hyphen_count",
+    "digit_count",
+    "digit_ratio",
+    "has_ip",
+    "has_at_symbol",
+    "has_double_slash_in_path",
+    "has_port",
+    "non_standard_port",
+    "url_entropy",
+    "hostname_entropy",
+    "suspicious_token_count",
+    "special_char_count",
+    "has_punycode",
+    "has_non_ascii",
+    "tld_length",
+    "tld_is_suspicious",
+    "tld_is_common_legit",
+    "is_url_shortener",
+    "brand_exact_in_subdomain",
+    "brand_min_edit_distance",
+    "brand_max_similarity",
+    "brand_similarity_risk",
+    "longest_token_length",
+    "has_prefix_suffix_hyphen_in_domain"
+  ],
+  "threshold": 0.5,
+  "split_strategy": "StratifiedGroupKFold(n_splits=5, group=registrable_domain)",
+  "train_test_domain_overlap": 0,
+  "test_metrics": {
+    "accuracy": 0.9464,
+    "precision": 0.9563,
+    "recall": 0.9327,
+    "f1_score": 0.9444,
+    "roc_auc": 0.9873,
+    "pr_auc": 0.9882,
+    "false_positive_rate": 0.0405,
+    "false_negative_rate": 0.0673,
+    "confusion_matrix": [
+      [
+        7556,
+        319
+      ],
+      [
+        504,
+        6984
+      ]
+    ],
+    "counts": {
+      "tn": 7556,
+      "fp": 319,
+      "fn": 504,
+      "tp": 6984
+    }
+  },
+  "cross_validation": {
+    "folds": 5,
+    "strategy": "StratifiedGroupKFold(n_splits=5)",
+    "precision_mean": 0.9681,
+    "precision_std": 0.0048,
+    "recall_mean": 0.8721,
+    "recall_std": 0.0578,
+    "f1_mean": 0.9166,
+    "f1_std": 0.0344,
+    "roc_auc_mean": 0.9755,
+    "roc_auc_std": 0.0187
+  },
+  "dataset_summary": {
+    "created_at": "2026-12-31T07:47:02.881972+00:00",
+    "label_definitions": {
+      "0": "legitimate",
+      "1": "phishing"
+    },
+    "raw_accepted_records": 86794,
+    "conflicting_label_rows_removed": 0,
+    "exact_duplicates_removed": 6569,
+    "near_duplicates_removed": 3410,
+    "final_records": 76815,
+    "unique_registrable_domains": 25514,
+    "class_distribution": {
+      "0": 39373,
+      "1": 37442
+    },
+    "sources": [
+      {
+        "source_name": "phishtank",
+        "source_type": "csv",
+        "file_path": "ml/datasets/phishtank_online_valid.csv",
+        "label": 1,
+        "collected_at": "2026-12-29",
+        "raw_rows": 40100,
+        "accepted_rows": 40094,
+        "malformed_rows": 6,
+        "missing_url_rows": 0,
+        "invalid_label_rows": 0,
+        "notes": []
+      },
+      {
+        "source_name": "openphish",
+        "source_type": "txt",
+        "file_path": "ml/datasets/openphish_feed.txt",
+        "label": 1,
+        "collected_at": "2026-12-29",
+        "raw_rows": 300,
+        "accepted_rows": 300,
+        "malformed_rows": 0,
+        "missing_url_rows": 0,
+        "invalid_label_rows": 0,
+        "notes": []
+      },
+      {
+        "source_name": "pdd_legitimate_benign",
+        "source_type": "txt",
+        "file_path": "ml/datasets/pdd_legitimate_benign.txt",
+        "label": 0,
+        "collected_at": "2026-12-31",
+        "raw_rows": 36400,
+        "accepted_rows": 36400,
+        "malformed_rows": 0,
+        "missing_url_rows": 0,
+        "invalid_label_rows": 0,
+        "notes": []
+      },
+      {
+        "source_name": "tranco_top1m_root",
+        "source_type": "csv",
+        "file_path": "ml/datasets/tranco_top1m.csv",
+        "label": 0,
+        "collected_at": "2026-12-29",
+        "raw_rows": 10000,
+        "accepted_rows": 10000,
+        "malformed_rows": 0,
+        "missing_url_rows": 0,
+        "invalid_label_rows": 0,
+        "notes": []
+      }
+    ],
+    "train_records": 61452,
+    "test_records": 15363
+  },
+  "feature_distribution_check": {
+    "0": {
+      "count": 39373,
+      "https_pct": 0.5195,
+      "path_gt0_pct": 0.7464,
+      "path_gt1_pct": 0.7089,
+      "query_gt0_pct": 0.0197
+    },
+    "1": {
+      "count": 37442,
+      "https_pct": 0.9567,
+      "path_gt0_pct": 0.9662,
+      "path_gt1_pct": 0.7535,
+      "query_gt0_pct": 0.1324
+    }
+  },
+  "all_models": {
+    "xgb_all_34": {
+      "feature_count": 34,
+      "feature_names": [
+        "url_length",
+        "hostname_length",
+        "path_length",
+        "path_depth",
+        "query_length",
+        "query_param_count",
+        "subdomain_count",
+        "dot_count",
+        "hyphen_count",
+        "digit_count",
+        "digit_ratio",
+        "has_https",
+        "has_http",
+        "has_ip",
+        "has_at_symbol",
+        "has_double_slash_in_path",
+        "has_port",
+        "non_standard_port",
+        "url_entropy",
+        "hostname_entropy",
+        "suspicious_token_count",
+        "special_char_count",
+        "has_punycode",
+        "has_non_ascii",
+        "tld_length",
+        "tld_is_suspicious",
+        "tld_is_common_legit",
+        "is_url_shortener",
+        "brand_exact_in_subdomain",
+        "brand_min_edit_distance",
+        "brand_max_similarity",
+        "brand_similarity_risk",
+        "longest_token_length",
+        "has_prefix_suffix_hyphen_in_domain"
+      ],
+      "test_metrics": {
+        "accuracy": 0.9599,
+        "precision": 0.9599,
+        "recall": 0.9578,
+        "f1_score": 0.9588,
+        "roc_auc": 0.9928,
+        "pr_auc": 0.9932,
+        "false_positive_rate": 0.0381,
+        "false_negative_rate": 0.0422,
+        "confusion_matrix": [
+          [
+            7575,
+            300
+          ],
+          [
+            316,
+            7172
+          ]
+        ],
+        "counts": {
+          "tn": 7575,
+          "fp": 300,
+          "fn": 316,
+          "tp": 7172
+        }
+      },
+      "cross_validation": {
+        "folds": 0,
+        "strategy": "diagnostic_only"
+      },
+      "top_contributions_global": [
+        {
+          "feature": "path_length",
+          "mean_abs_contribution": 1.4997
+        },
+        {
+          "feature": "has_https",
+          "mean_abs_contribution": 0.848
+        },
+        {
+          "feature": "tld_is_common_legit",
+          "mean_abs_contribution": 0.6561
+        },
+        {
+          "feature": "hostname_length",
+          "mean_abs_contribution": 0.3709
+        },
+        {
+          "feature": "special_char_count",
+          "mean_abs_contribution": 0.3494
+        },
+        {
+          "feature": "hostname_entropy",
+          "mean_abs_contribution": 0.3431
+        },
+        {
+          "feature": "has_http",
+          "mean_abs_contribution": 0.3353
+        },
+        {
+          "feature": "brand_min_edit_distance",
+          "mean_abs_contribution": 0.3337
+        },
+        {
+          "feature": "longest_token_length",
+          "mean_abs_contribution": 0.2966
+        },
+        {
+          "feature": "tld_length",
+          "mean_abs_contribution": 0.2948
+        },
+        {
+          "feature": "digit_ratio",
+          "mean_abs_contribution": 0.2796
+        },
+        {
+          "feature": "url_entropy",
+          "mean_abs_contribution": 0.2579
+        }
+      ],
+      "ood_check": {
+        "benign": [
+          {
+            "url": "https://github.com",
+            "phishing_probability": 0.0007,
+            "risk_score": 0,
+            "top_contributions": [
+              {
+                "feature": "path_length",
+                "contribution": -2.342
+              },
+              {
+                "feature": "hostname_entropy",
+                "contribution": -0.847
+              },
+              {
+                "feature": "hostname_length",
+                "contribution": -0.796
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/scikit-learn/scikit-learn/issues",
+            "phishing_probability": 0.0133,
+            "risk_score": 1,
+            "top_contributions": [
+              {
+                "feature": "hostname_entropy",
+                "contribution": -1.298
+              },
+              {
+                "feature": "hostname_length",
+                "contribution": -0.884
+              },
+              {
+                "feature": "path_length",
+                "contribution": -0.769
+              }
+            ]
+          },
+          {
+            "url": "https://docs.python.org/3/library/urllib.parse.html",
+            "phishing_probability": 0.1467,
+            "risk_score": 15,
+            "top_contributions": [
+              {
+                "feature": "path_length",
+                "contribution": -0.943
+              },
+              {
+                "feature": "hostname_length",
+                "contribution": -0.709
+              },
+              {
+                "feature": "has_https",
+                "contribution": 0.568
+              }
+            ]
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Phishing",
+            "phishing_probability": 0.0111,
+            "risk_score": 1,
+            "top_contributions": [
+              {
+                "feature": "brand_max_similarity",
+                "contribution": -0.992
+              },
+              {
+                "feature": "hostname_entropy",
+                "contribution": -0.701
+              },
+              {
+                "feature": "tld_is_common_legit",
+                "contribution": -0.698
+              }
+            ]
+          },
+          {
+            "url": "https://stackoverflow.com/questions/12345/example",
+            "phishing_probability": 0.2467,
+            "risk_score": 25,
+            "top_contributions": [
+              {
+                "feature": "brand_min_edit_distance",
+                "contribution": -0.827
+              },
+              {
+                "feature": "has_https",
+                "contribution": 0.574
+              },
+              {
+                "feature": "digit_count",
+                "contribution": -0.53
+              }
+            ]
+          }
+        ],
+        "phishing_style": [
+          {
+            "url": "https://secure-paypa1-login.example.xyz/account/verify",
+            "phishing_probability": 0.9981,
+            "risk_score": 100,
+            "top_contributions": [
+              {
+                "feature": "hostname_length",
+                "contribution": 1.329
+              },
+              {
+                "feature": "tld_is_common_legit",
+                "contribution": 1.306
+              },
+              {
+                "feature": "suspicious_token_count",
+                "contribution": 1.001
+              }
+            ]
+          },
+          {
+            "url": "http://192.0.2.10/login/confirm-password",
+            "phishing_probability": 0.8094,
+            "risk_score": 81,
+            "top_contributions": [
+              {
+                "feature": "has_https",
+                "contribution": -1.581
+              },
+              {
+                "feature": "suspicious_token_count",
+                "contribution": 1.063
+              },
+              {
+                "feature": "subdomain_count",
+                "contribution": 0.994
+              }
+            ]
+          },
+          {
+            "url": "https://paypal.verify.example.top/auth/update",
+            "phishing_probability": 0.9816,
+            "risk_score": 98,
+            "top_contributions": [
+              {
+                "feature": "tld_is_common_legit",
+                "contribution": 1.295
+              },
+              {
+                "feature": "suspicious_token_count",
+                "contribution": 0.902
+              },
+              {
+                "feature": "hostname_length",
+                "contribution": 0.752
+              }
+            ]
+          },
+          {
+            "url": "https://xn--pple-43d.com/signin/billing",
+            "phishing_probability": 0.8468,
+            "risk_score": 85,
+            "top_contributions": [
+              {
+                "feature": "suspicious_token_count",
+                "contribution": 1.068
+              },
+              {
+                "feature": "tld_is_common_legit",
+                "contribution": -0.474
+              },
+              {
+                "feature": "has_https",
+                "contribution": 0.469
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "rf_scheme_agnostic_32": {
+      "feature_count": 32,
+      "feature_names": [
+        "url_length",
+        "hostname_length",
+        "path_length",
+        "path_depth",
+        "query_length",
+        "query_param_count",
+        "subdomain_count",
+        "dot_count",
+        "hyphen_count",
+        "digit_count",
+        "digit_ratio",
+        "has_ip",
+        "has_at_symbol",
+        "has_double_slash_in_path",
+        "has_port",
+        "non_standard_port",
+        "url_entropy",
+        "hostname_entropy",
+        "suspicious_token_count",
+        "special_char_count",
+        "has_punycode",
+        "has_non_ascii",
+        "tld_length",
+        "tld_is_suspicious",
+        "tld_is_common_legit",
+        "is_url_shortener",
+        "brand_exact_in_subdomain",
+        "brand_min_edit_distance",
+        "brand_max_similarity",
+        "brand_similarity_risk",
+        "longest_token_length",
+        "has_prefix_suffix_hyphen_in_domain"
+      ],
+      "test_metrics": {
+        "accuracy": 0.9381,
+        "precision": 0.9573,
+        "recall": 0.9137,
+        "f1_score": 0.935,
+        "roc_auc": 0.9849,
+        "pr_auc": 0.985,
+        "false_positive_rate": 0.0387,
+        "false_negative_rate": 0.0863,
+        "confusion_matrix": [
+          [
+            7570,
+            305
+          ],
+          [
+            646,
+            6842
+          ]
+        ],
+        "counts": {
+          "tn": 7570,
+          "fp": 305,
+          "fn": 646,
+          "tp": 6842
+        }
+      },
+      "cross_validation": {
+        "folds": 5,
+        "strategy": "StratifiedGroupKFold(n_splits=5)",
+        "precision_mean": 0.9696,
+        "precision_std": 0.008,
+        "recall_mean": 0.8663,
+        "recall_std": 0.0595,
+        "f1_mean": 0.914,
+        "f1_std": 0.0359,
+        "roc_auc_mean": 0.9743,
+        "roc_auc_std": 0.0213
+      },
+      "top_contributions_global": [
+        {
+          "feature": "path_length",
+          "mean_abs_contribution": 0.1145
+        },
+        {
+          "feature": "tld_is_common_legit",
+          "mean_abs_contribution": 0.0776
+        },
+        {
+          "feature": "hostname_entropy",
+          "mean_abs_contribution": 0.0648
+        },
+        {
+          "feature": "path_depth",
+          "mean_abs_contribution": 0.0607
+        },
+        {
+          "feature": "hostname_length",
+          "mean_abs_contribution": 0.055
+        },
+        {
+          "feature": "brand_min_edit_distance",
+          "mean_abs_contribution": 0.0505
+        },
+        {
+          "feature": "brand_max_similarity",
+          "mean_abs_contribution": 0.0425
+        },
+        {
+          "feature": "url_length",
+          "mean_abs_contribution": 0.0389
+        },
+        {
+          "feature": "digit_ratio",
+          "mean_abs_contribution": 0.0368
+        },
+        {
+          "feature": "special_char_count",
+          "mean_abs_contribution": 0.034
+        },
+        {
+          "feature": "longest_token_length",
+          "mean_abs_contribution": 0.0301
+        },
+        {
+          "feature": "hyphen_count",
+          "mean_abs_contribution": 0.0281
+        }
+      ],
+      "ood_check": {
+        "benign": [
+          {
+            "url": "https://github.com",
+            "phishing_probability": 0.0012,
+            "risk_score": 0,
+            "top_contributions": [
+              {
+                "feature": "url_length",
+                "contribution": -0.129
+              },
+              {
+                "feature": "path_length",
+                "contribution": -0.109
+              },
+              {
+                "feature": "brand_min_edit_distance",
+                "contribution": 0.106
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/scikit-learn/scikit-learn/issues",
+            "phishing_probability": 0.105,
+            "risk_score": 11,
+            "top_contributions": [
+              {
+                "feature": "brand_min_edit_distance",
+                "contribution": 0.195
+              },
+              {
+                "feature": "brand_max_similarity",
+                "contribution": 0.194
+              },
+              {
+                "feature": "hostname_length",
+                "contribution": -0.15
+              }
+            ]
+          },
+          {
+            "url": "https://docs.python.org/3/library/urllib.parse.html",
+            "phishing_probability": 0.0858,
+            "risk_score": 9,
+            "top_contributions": [
+              {
+                "feature": "path_length",
+                "contribution": -0.095
+              },
+              {
+                "feature": "path_depth",
+                "contribution": -0.082
+              },
+              {
+                "feature": "special_char_count",
+                "contribution": 0.075
+              }
+            ]
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Phishing",
+            "phishing_probability": 0.0069,
+            "risk_score": 1,
+            "top_contributions": [
+              {
+                "feature": "brand_min_edit_distance",
+                "contribution": -0.095
+              },
+              {
+                "feature": "hostname_entropy",
+                "contribution": -0.072
+              },
+              {
+                "feature": "brand_max_similarity",
+                "contribution": -0.068
+              }
+            ]
+          },
+          {
+            "url": "https://stackoverflow.com/questions/12345/example",
+            "phishing_probability": 0.2001,
+            "risk_score": 20,
+            "top_contributions": [
+              {
+                "feature": "brand_min_edit_distance",
+                "contribution": -0.119
+              },
+              {
+                "feature": "special_char_count",
+                "contribution": 0.109
+              },
+              {
+                "feature": "url_entropy",
+                "contribution": 0.077
+              }
+            ]
+          }
+        ],
+        "phishing_style": [
+          {
+            "url": "https://secure-paypa1-login.example.xyz/account/verify",
+            "phishing_probability": 0.7522,
+            "risk_score": 75,
+            "top_contributions": [
+              {
+                "feature": "tld_is_common_legit",
+                "contribution": 0.127
+              },
+              {
+                "feature": "path_depth",
+                "contribution": -0.12
+              },
+              {
+                "feature": "hyphen_count",
+                "contribution": 0.085
+              }
+            ]
+          },
+          {
+            "url": "http://192.0.2.10/login/confirm-password",
+            "phishing_probability": 0.5604,
+            "risk_score": 56,
+            "top_contributions": [
+              {
+                "feature": "hostname_entropy",
+                "contribution": 0.113
+              },
+              {
+                "feature": "tld_is_common_legit",
+                "contribution": 0.074
+              },
+              {
+                "feature": "path_depth",
+                "contribution": -0.069
+              }
+            ]
+          },
+          {
+            "url": "https://paypal.verify.example.top/auth/update",
+            "phishing_probability": 0.66,
+            "risk_score": 66,
+            "top_contributions": [
+              {
+                "feature": "tld_is_common_legit",
+                "contribution": 0.132
+              },
+              {
+                "feature": "path_depth",
+                "contribution": -0.122
+              },
+              {
+                "feature": "dot_count",
+                "contribution": -0.07
+              }
+            ]
+          },
+          {
+            "url": "https://xn--pple-43d.com/signin/billing",
+            "phishing_probability": 0.4465,
+            "risk_score": 45,
+            "top_contributions": [
+              {
+                "feature": "brand_min_edit_distance",
+                "contribution": 0.163
+              },
+              {
+                "feature": "brand_max_similarity",
+                "contribution": 0.138
+              },
+              {
+                "feature": "hostname_entropy",
+                "contribution": -0.086
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "hgb_scheme_agnostic_32": {
+      "feature_count": 32,
+      "feature_names": [
+        "url_length",
+        "hostname_length",
+        "path_length",
+        "path_depth",
+        "query_length",
+        "query_param_count",
+        "subdomain_count",
+        "dot_count",
+        "hyphen_count",
+        "digit_count",
+        "digit_ratio",
+        "has_ip",
+        "has_at_symbol",
+        "has_double_slash_in_path",
+        "has_port",
+        "non_standard_port",
+        "url_entropy",
+        "hostname_entropy",
+        "suspicious_token_count",
+        "special_char_count",
+        "has_punycode",
+        "has_non_ascii",
+        "tld_length",
+        "tld_is_suspicious",
+        "tld_is_common_legit",
+        "is_url_shortener",
+        "brand_exact_in_subdomain",
+        "brand_min_edit_distance",
+        "brand_max_similarity",
+        "brand_similarity_risk",
+        "longest_token_length",
+        "has_prefix_suffix_hyphen_in_domain"
+      ],
+      "test_metrics": {
+        "accuracy": 0.9464,
+        "precision": 0.9563,
+        "recall": 0.9327,
+        "f1_score": 0.9444,
+        "roc_auc": 0.9873,
+        "pr_auc": 0.9882,
+        "false_positive_rate": 0.0405,
+        "false_negative_rate": 0.0673,
+        "confusion_matrix": [
+          [
+            7556,
+            319
+          ],
+          [
+            504,
+            6984
+          ]
+        ],
+        "counts": {
+          "tn": 7556,
+          "fp": 319,
+          "fn": 504,
+          "tp": 6984
+        }
+      },
+      "cross_validation": {
+        "folds": 5,
+        "strategy": "StratifiedGroupKFold(n_splits=5)",
+        "precision_mean": 0.9681,
+        "precision_std": 0.0048,
+        "recall_mean": 0.8721,
+        "recall_std": 0.0578,
+        "f1_mean": 0.9166,
+        "f1_std": 0.0344,
+        "roc_auc_mean": 0.9755,
+        "roc_auc_std": 0.0187
+      },
+      "top_contributions_global": [
+        {
+          "feature": "path_length",
+          "mean_abs_contribution": 20.6377
+        },
+        {
+          "feature": "brand_min_edit_distance",
+          "mean_abs_contribution": 12.4198
+        },
+        {
+          "feature": "tld_is_common_legit",
+          "mean_abs_contribution": 6.7269
+        },
+        {
+          "feature": "hostname_entropy",
+          "mean_abs_contribution": 5.9066
+        },
+        {
+          "feature": "subdomain_count",
+          "mean_abs_contribution": 5.5986
+        },
+        {
+          "feature": "tld_length",
+          "mean_abs_contribution": 4.8694
+        },
+        {
+          "feature": "longest_token_length",
+          "mean_abs_contribution": 4.8402
+        },
+        {
+          "feature": "digit_ratio",
+          "mean_abs_contribution": 4.8208
+        },
+        {
+          "feature": "url_length",
+          "mean_abs_contribution": 4.8042
+        },
+        {
+          "feature": "url_entropy",
+          "mean_abs_contribution": 4.3607
+        },
+        {
+          "feature": "brand_max_similarity",
+          "mean_abs_contribution": 3.7478
+        },
+        {
+          "feature": "special_char_count",
+          "mean_abs_contribution": 3.7433
+        }
+      ],
+      "ood_check": {
+        "benign": [
+          {
+            "url": "https://github.com",
+            "phishing_probability": 0.0011,
+            "risk_score": 0,
+            "top_contributions": [
+              {
+                "feature": "path_length",
+                "contribution": -26.358
+              },
+              {
+                "feature": "brand_min_edit_distance",
+                "contribution": 25.118
+              },
+              {
+                "feature": "subdomain_count",
+                "contribution": 14.545
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/scikit-learn/scikit-learn/issues",
+            "phishing_probability": 0.0133,
+            "risk_score": 1,
+            "top_contributions": [
+              {
+                "feature": "brand_min_edit_distance",
+                "contribution": 30.22
+              },
+              {
+                "feature": "brand_max_similarity",
+                "contribution": 26.965
+              },
+              {
+                "feature": "hostname_entropy",
+                "contribution": -25.293
+              }
+            ]
+          },
+          {
+            "url": "https://docs.python.org/3/library/urllib.parse.html",
+            "phishing_probability": 0.022,
+            "risk_score": 2,
+            "top_contributions": [
+              {
+                "feature": "longest_token_length",
+                "contribution": -14.086
+              },
+              {
+                "feature": "brand_min_edit_distance",
+                "contribution": 13.606
+              },
+              {
+                "feature": "special_char_count",
+                "contribution": 9.839
+              }
+            ]
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Phishing",
+            "phishing_probability": 0.0067,
+            "risk_score": 1,
+            "top_contributions": [
+              {
+                "feature": "brand_min_edit_distance",
+                "contribution": -12.115
+              },
+              {
+                "feature": "path_length",
+                "contribution": 9.323
+              },
+              {
+                "feature": "special_char_count",
+                "contribution": 7.515
+              }
+            ]
+          },
+          {
+            "url": "https://stackoverflow.com/questions/12345/example",
+            "phishing_probability": 0.1525,
+            "risk_score": 15,
+            "top_contributions": [
+              {
+                "feature": "brand_min_edit_distance",
+                "contribution": -24.054
+              },
+              {
+                "feature": "subdomain_count",
+                "contribution": 14.736
+              },
+              {
+                "feature": "url_entropy",
+                "contribution": 9.884
+              }
+            ]
+          }
+        ],
+        "phishing_style": [
+          {
+            "url": "https://secure-paypa1-login.example.xyz/account/verify",
+            "phishing_probability": 0.9952,
+            "risk_score": 100,
+            "top_contributions": [
+              {
+                "feature": "longest_token_length",
+                "contribution": -29.411
+              },
+              {
+                "feature": "tld_length",
+                "contribution": 14.953
+              },
+              {
+                "feature": "suspicious_token_count",
+                "contribution": 14.876
+              }
+            ]
+          },
+          {
+            "url": "http://192.0.2.10/login/confirm-password",
+            "phishing_probability": 0.919,
+            "risk_score": 92,
+            "top_contributions": [
+              {
+                "feature": "suspicious_token_count",
+                "contribution": 15.488
+              },
+              {
+                "feature": "path_length",
+                "contribution": -14.794
+              },
+              {
+                "feature": "brand_min_edit_distance",
+                "contribution": -13.617
+              }
+            ]
+          },
+          {
+            "url": "https://paypal.verify.example.top/auth/update",
+            "phishing_probability": 0.9816,
+            "risk_score": 98,
+            "top_contributions": [
+              {
+                "feature": "longest_token_length",
+                "contribution": -19.823
+              },
+              {
+                "feature": "suspicious_token_count",
+                "contribution": 16.442
+              },
+              {
+                "feature": "tld_is_common_legit",
+                "contribution": 16.215
+              }
+            ]
+          },
+          {
+            "url": "https://xn--pple-43d.com/signin/billing",
+            "phishing_probability": 0.3949,
+            "risk_score": 39,
+            "top_contributions": [
+              {
+                "feature": "longest_token_length",
+                "contribution": -27.401
+              },
+              {
+                "feature": "brand_min_edit_distance",
+                "contribution": 18.091
+              },
+              {
+                "feature": "suspicious_token_count",
+                "contribution": 16.273
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "xgb_scheme_agnostic_32": {
+      "feature_count": 32,
+      "feature_names": [
+        "url_length",
+        "hostname_length",
+        "path_length",
+        "path_depth",
+        "query_length",
+        "query_param_count",
+        "subdomain_count",
+        "dot_count",
+        "hyphen_count",
+        "digit_count",
+        "digit_ratio",
+        "has_ip",
+        "has_at_symbol",
+        "has_double_slash_in_path",
+        "has_port",
+        "non_standard_port",
+        "url_entropy",
+        "hostname_entropy",
+        "suspicious_token_count",
+        "special_char_count",
+        "has_punycode",
+        "has_non_ascii",
+        "tld_length",
+        "tld_is_suspicious",
+        "tld_is_common_legit",
+        "is_url_shortener",
+        "brand_exact_in_subdomain",
+        "brand_min_edit_distance",
+        "brand_max_similarity",
+        "brand_similarity_risk",
+        "longest_token_length",
+        "has_prefix_suffix_hyphen_in_domain"
+      ],
+      "test_metrics": {
+        "accuracy": 0.9437,
+        "precision": 0.9552,
+        "recall": 0.928,
+        "f1_score": 0.9414,
+        "roc_auc": 0.9869,
+        "pr_auc": 0.9877,
+        "false_positive_rate": 0.0414,
+        "false_negative_rate": 0.072,
+        "confusion_matrix": [
+          [
+            7549,
+            326
+          ],
+          [
+            539,
+            6949
+          ]
+        ],
+        "counts": {
+          "tn": 7549,
+          "fp": 326,
+          "fn": 539,
+          "tp": 6949
+        }
+      },
+      "cross_validation": {
+        "folds": 5,
+        "strategy": "StratifiedGroupKFold(n_splits=5)",
+        "precision_mean": 0.9686,
+        "precision_std": 0.0039,
+        "recall_mean": 0.869,
+        "recall_std": 0.0578,
+        "f1_mean": 0.9152,
+        "f1_std": 0.0342,
+        "roc_auc_mean": 0.9735,
+        "roc_auc_std": 0.0224
+      },
+      "top_contributions_global": [
+        {
+          "feature": "path_length",
+          "mean_abs_contribution": 1.4482
+        },
+        {
+          "feature": "tld_is_common_legit",
+          "mean_abs_contribution": 0.6549
+        },
+        {
+          "feature": "brand_min_edit_distance",
+          "mean_abs_contribution": 0.5832
+        },
+        {
+          "feature": "hostname_length",
+          "mean_abs_contribution": 0.4515
+        },
+        {
+          "feature": "special_char_count",
+          "mean_abs_contribution": 0.4411
+        },
+        {
+          "feature": "hostname_entropy",
+          "mean_abs_contribution": 0.3636
+        },
+        {
+          "feature": "tld_length",
+          "mean_abs_contribution": 0.3579
+        },
+        {
+          "feature": "longest_token_length",
+          "mean_abs_contribution": 0.3421
+        },
+        {
+          "feature": "digit_ratio",
+          "mean_abs_contribution": 0.2697
+        },
+        {
+          "feature": "url_entropy",
+          "mean_abs_contribution": 0.2663
+        },
+        {
+          "feature": "brand_max_similarity",
+          "mean_abs_contribution": 0.2414
+        },
+        {
+          "feature": "dot_count",
+          "mean_abs_contribution": 0.201
+        }
+      ],
+      "ood_check": {
+        "benign": [
+          {
+            "url": "https://github.com",
+            "phishing_probability": 0.0013,
+            "risk_score": 0,
+            "top_contributions": [
+              {
+                "feature": "path_length",
+                "contribution": -1.794
+              },
+              {
+                "feature": "url_length",
+                "contribution": -0.996
+              },
+              {
+                "feature": "hostname_entropy",
+                "contribution": -0.796
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/scikit-learn/scikit-learn/issues",
+            "phishing_probability": 0.0132,
+            "risk_score": 1,
+            "top_contributions": [
+              {
+                "feature": "hostname_entropy",
+                "contribution": -1.115
+              },
+              {
+                "feature": "path_length",
+                "contribution": -0.896
+              },
+              {
+                "feature": "special_char_count",
+                "contribution": -0.664
+              }
+            ]
+          },
+          {
+            "url": "https://docs.python.org/3/library/urllib.parse.html",
+            "phishing_probability": 0.0441,
+            "risk_score": 4,
+            "top_contributions": [
+              {
+                "feature": "path_length",
+                "contribution": -1.305
+              },
+              {
+                "feature": "hostname_length",
+                "contribution": -0.734
+              },
+              {
+                "feature": "special_char_count",
+                "contribution": 0.611
+              }
+            ]
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Phishing",
+            "phishing_probability": 0.0079,
+            "risk_score": 1,
+            "top_contributions": [
+              {
+                "feature": "tld_is_common_legit",
+                "contribution": -0.806
+              },
+              {
+                "feature": "brand_max_similarity",
+                "contribution": -0.768
+              },
+              {
+                "feature": "hostname_entropy",
+                "contribution": -0.671
+              }
+            ]
+          },
+          {
+            "url": "https://stackoverflow.com/questions/12345/example",
+            "phishing_probability": 0.0964,
+            "risk_score": 10,
+            "top_contributions": [
+              {
+                "feature": "brand_min_edit_distance",
+                "contribution": -1.326
+              },
+              {
+                "feature": "tld_is_common_legit",
+                "contribution": -0.617
+              },
+              {
+                "feature": "special_char_count",
+                "contribution": 0.589
+              }
+            ]
+          }
+        ],
+        "phishing_style": [
+          {
+            "url": "https://secure-paypa1-login.example.xyz/account/verify",
+            "phishing_probability": 0.9963,
+            "risk_score": 100,
+            "top_contributions": [
+              {
+                "feature": "tld_is_common_legit",
+                "contribution": 1.528
+              },
+              {
+                "feature": "suspicious_token_count",
+                "contribution": 1.185
+              },
+              {
+                "feature": "tld_length",
+                "contribution": 0.974
+              }
+            ]
+          },
+          {
+            "url": "http://192.0.2.10/login/confirm-password",
+            "phishing_probability": 0.9135,
+            "risk_score": 91,
+            "top_contributions": [
+              {
+                "feature": "suspicious_token_count",
+                "contribution": 1.2
+              },
+              {
+                "feature": "subdomain_count",
+                "contribution": 1.182
+              },
+              {
+                "feature": "tld_length",
+                "contribution": 0.837
+              }
+            ]
+          },
+          {
+            "url": "https://paypal.verify.example.top/auth/update",
+            "phishing_probability": 0.9891,
+            "risk_score": 99,
+            "top_contributions": [
+              {
+                "feature": "tld_is_common_legit",
+                "contribution": 1.661
+              },
+              {
+                "feature": "suspicious_token_count",
+                "contribution": 1.231
+              },
+              {
+                "feature": "hostname_length",
+                "contribution": 0.656
+              }
+            ]
+          },
+          {
+            "url": "https://xn--pple-43d.com/signin/billing",
+            "phishing_probability": 0.6081,
+            "risk_score": 61,
+            "top_contributions": [
+              {
+                "feature": "suspicious_token_count",
+                "contribution": 1.047
+              },
+              {
+                "feature": "brand_min_edit_distance",
+                "contribution": 0.896
+              },
+              {
+                "feature": "tld_is_common_legit",
+                "contribution": -0.619
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

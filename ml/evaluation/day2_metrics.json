@@ -1,0 +1,1760 @@
+{
+  "generated_at": "2026-12-31T07:33:11.559423+00:00",
+  "dataset_path": "ml/datasets/processed/combined_dataset.csv",
+  "total_records": 77437,
+  "train_records": 61950,
+  "test_records": 15487,
+  "split_strategy": "StratifiedGroupKFold(n_splits=5, group=registrable_domain)",
+  "domain_overlap": 0,
+  "models": {
+    "day1_hgb_v1": {
+      "name": "day1_hgb_v1",
+      "test_metrics": {
+        "accuracy": 0.9985,
+        "precision": 0.9997,
+        "recall": 0.9972,
+        "f1_score": 0.9985,
+        "roc_auc": 0.9992,
+        "pr_auc": 0.9994,
+        "false_positive_rate": 0.0003,
+        "false_negative_rate": 0.0028,
+        "confusion_matrix": [
+          [
+            7997,
+            2
+          ],
+          [
+            21,
+            7467
+          ]
+        ]
+      },
+      "classification_report": {
+        "legitimate": {
+          "precision": 0.9973808929907708,
+          "recall": 0.9997499687460932,
+          "f1-score": 0.9985640257226697,
+          "support": 7999.0
+        },
+        "phishing": {
+          "precision": 0.9997322265363503,
+          "recall": 0.9971955128205128,
+          "f1-score": 0.9984622584742929,
+          "support": 7488.0
+        },
+        "accuracy": 0.998514883450636,
+        "macro avg": {
+          "precision": 0.9985565597635606,
+          "recall": 0.998472740783303,
+          "f1-score": 0.9985131420984813,
+          "support": 15487.0
+        },
+        "weighted avg": {
+          "precision": 0.9985177681498912,
+          "recall": 0.998514883450636,
+          "f1-score": 0.998514821024804,
+          "support": 15487.0
+        }
+      },
+      "pr_curve_sample": [
+        {
+          "precision": 0.4835,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.538,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.5765,
+          "recall": 0.9999
+        },
+        {
+          "precision": 0.6143,
+          "recall": 0.9999
+        },
+        {
+          "precision": 0.658,
+          "recall": 0.9996
+        },
+        {
+          "precision": 0.7146,
+          "recall": 0.9989
+        },
+        {
+          "precision": 0.7733,
+          "recall": 0.9983
+        },
+        {
+          "precision": 0.8351,
+          "recall": 0.9979
+        },
+        {
+          "precision": 0.9021,
+          "recall": 0.9979
+        },
+        {
+          "precision": 0.9677,
+          "recall": 0.9976
+        },
+        {
+          "precision": 1.0,
+          "recall": 0.0
+        }
+      ],
+      "threshold_sweep": [
+        {
+          "threshold": 0.2,
+          "precision": 0.9991,
+          "recall": 0.9973,
+          "f1_score": 0.9982,
+          "fpr": 0.0009,
+          "fnr": 0.0027,
+          "fp": 7,
+          "fn": 20
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.9992,
+          "recall": 0.9973,
+          "f1_score": 0.9983,
+          "fpr": 0.0008,
+          "fnr": 0.0027,
+          "fp": 6,
+          "fn": 20
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.9993,
+          "recall": 0.9973,
+          "f1_score": 0.9983,
+          "fpr": 0.0006,
+          "fnr": 0.0027,
+          "fp": 5,
+          "fn": 20
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.9997,
+          "recall": 0.9972,
+          "f1_score": 0.9985,
+          "fpr": 0.0003,
+          "fnr": 0.0028,
+          "fp": 2,
+          "fn": 21
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.9999,
+          "recall": 0.9968,
+          "f1_score": 0.9983,
+          "fpr": 0.0001,
+          "fnr": 0.0032,
+          "fp": 1,
+          "fn": 24
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.9999,
+          "recall": 0.9967,
+          "f1_score": 0.9983,
+          "fpr": 0.0001,
+          "fnr": 0.0033,
+          "fp": 1,
+          "fn": 25
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.9999,
+          "recall": 0.9965,
+          "f1_score": 0.9982,
+          "fpr": 0.0001,
+          "fnr": 0.0035,
+          "fp": 1,
+          "fn": 26
+        }
+      ],
+      "risk_policy_buckets": {
+        "low_risk_0_29": {
+          "total": 8013,
+          "actual_legitimate": 7993,
+          "actual_phishing": 20
+        },
+        "suspicious_30_69": {
+          "total": 10,
+          "actual_legitimate": 5,
+          "actual_phishing": 5
+        },
+        "high_risk_70_100": {
+          "total": 7464,
+          "actual_legitimate": 1,
+          "actual_phishing": 7463
+        }
+      },
+      "error_analysis": {
+        "explainer_method": "hgb_tree_path_saabas",
+        "max_additivity_error": 0.0,
+        "false_positive_count": 2,
+        "false_negative_count": 21,
+        "fp_path_length_gt0_rate": 0.0,
+        "fn_path_length_eq0_rate": 1.0,
+        "fn_has_https_rate": 1.0,
+        "fn_common_tld_rate": 0.7619,
+        "mean_abs_contributions": [
+          {
+            "feature": "path_length",
+            "mean_abs_contribution": 38.96547
+          },
+          {
+            "feature": "tld_length",
+            "mean_abs_contribution": 7.18487
+          },
+          {
+            "feature": "url_length",
+            "mean_abs_contribution": 6.83103
+          },
+          {
+            "feature": "brand_min_edit_distance",
+            "mean_abs_contribution": 5.63472
+          },
+          {
+            "feature": "subdomain_count",
+            "mean_abs_contribution": 3.28965
+          },
+          {
+            "feature": "hostname_length",
+            "mean_abs_contribution": 3.05487
+          },
+          {
+            "feature": "digit_ratio",
+            "mean_abs_contribution": 3.05343
+          },
+          {
+            "feature": "longest_token_length",
+            "mean_abs_contribution": 2.69208
+          },
+          {
+            "feature": "brand_max_similarity",
+            "mean_abs_contribution": 2.01466
+          },
+          {
+            "feature": "url_entropy",
+            "mean_abs_contribution": 1.97159
+          },
+          {
+            "feature": "hostname_entropy",
+            "mean_abs_contribution": 1.58876
+          },
+          {
+            "feature": "tld_is_suspicious",
+            "mean_abs_contribution": 0.90626
+          }
+        ]
+      },
+      "sample_false_positives": [
+        {
+          "redacted_url": "https://indianvisa-bangladesh.nic.in",
+          "actual_label": 0,
+          "phishing_probability": 0.5047,
+          "risk_score": 50,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -64.4061
+            },
+            {
+              "feature": "url_length",
+              "contribution": 54.9929
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": 43.4506
+            },
+            {
+              "feature": "tld_length",
+              "contribution": -21.7722
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://najlepsieonlinekasino.casino",
+          "actual_label": 0,
+          "phishing_probability": 0.8541,
+          "risk_score": 85,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -64.4061
+            },
+            {
+              "feature": "url_length",
+              "contribution": 56.2462
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": -47.8336
+            },
+            {
+              "feature": "hostname_length",
+              "contribution": 19.5929
+            }
+          ]
+        }
+      ],
+      "sample_false_negatives": [
+        {
+          "redacted_url": "https://baltex.sbs",
+          "actual_label": 1,
+          "phishing_probability": 0.0011,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -64.4061
+            },
+            {
+              "feature": "tld_length",
+              "contribution": 16.0963
+            },
+            {
+              "feature": "digit_ratio",
+              "contribution": 13.0901
+            },
+            {
+              "feature": "url_length",
+              "contribution": 10.1786
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://gtpd8.com",
+          "actual_label": 1,
+          "phishing_probability": 0.001,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -64.4061
+            },
+            {
+              "feature": "brand_min_edit_distance",
+              "contribution": 15.4727
+            },
+            {
+              "feature": "tld_length",
+              "contribution": 14.5573
+            },
+            {
+              "feature": "url_length",
+              "contribution": 10.2451
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://section-prime.com",
+          "actual_label": 1,
+          "phishing_probability": 0.0028,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -64.4061
+            },
+            {
+              "feature": "tld_length",
+              "contribution": 14.1088
+            },
+            {
+              "feature": "url_length",
+              "contribution": 13.3339
+            },
+            {
+              "feature": "hostname_entropy",
+              "contribution": 11.3225
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://mnbfghd.co",
+          "actual_label": 1,
+          "phishing_probability": 0.01,
+          "risk_score": 1,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -64.4061
+            },
+            {
+              "feature": "longest_token_length",
+              "contribution": 14.0174
+            },
+            {
+              "feature": "brand_min_edit_distance",
+              "contribution": 12.4217
+            },
+            {
+              "feature": "tld_length",
+              "contribution": 11.1833
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://cmomssc.co",
+          "actual_label": 1,
+          "phishing_probability": 0.0067,
+          "risk_score": 1,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -64.4061
+            },
+            {
+              "feature": "tld_length",
+              "contribution": 13.661
+            },
+            {
+              "feature": "brand_min_edit_distance",
+              "contribution": 13.5981
+            },
+            {
+              "feature": "brand_max_similarity",
+              "contribution": 13.505
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://grandysabroad.com",
+          "actual_label": 1,
+          "phishing_probability": 0.0031,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -64.4061
+            },
+            {
+              "feature": "url_length",
+              "contribution": 14.9383
+            },
+            {
+              "feature": "tld_length",
+              "contribution": 13.8587
+            },
+            {
+              "feature": "hostname_length",
+              "contribution": 9.225
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://zookingdoms.com",
+          "actual_label": 1,
+          "phishing_probability": 0.0016,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -64.4061
+            },
+            {
+              "feature": "tld_length",
+              "contribution": 17.7824
+            },
+            {
+              "feature": "url_length",
+              "contribution": 11.4628
+            },
+            {
+              "feature": "brand_min_edit_distance",
+              "contribution": 8.096
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://ne12pjempresa.com",
+          "actual_label": 1,
+          "phishing_probability": 0.0018,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -64.4061
+            },
+            {
+              "feature": "url_length",
+              "contribution": 15.4942
+            },
+            {
+              "feature": "tld_length",
+              "contribution": 13.6769
+            },
+            {
+              "feature": "hostname_length",
+              "contribution": 8.893
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://suivipersonnalise.com",
+          "actual_label": 1,
+          "phishing_probability": 0.0201,
+          "risk_score": 2,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -64.4061
+            },
+            {
+              "feature": "url_entropy",
+              "contribution": 17.9629
+            },
+            {
+              "feature": "hostname_length",
+              "contribution": 10.8064
+            },
+            {
+              "feature": "brand_min_edit_distance",
+              "contribution": 8.2409
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://ptt-qwh.com.cn",
+          "actual_label": 1,
+          "phishing_probability": 0.0009,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -64.4061
+            },
+            {
+              "feature": "url_length",
+              "contribution": 14.2334
+            },
+            {
+              "feature": "tld_is_suspicious",
+              "contribution": 10.2435
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": 9.0362
+            }
+          ]
+        }
+      ],
+      "ood_stress_check": {
+        "benign_deep_urls": [
+          {
+            "url": "https://github.com/scikit-learn/scikit-learn/issues",
+            "phishing_probability": 0.9999,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 9.721999
+          },
+          {
+            "url": "https://docs.python.org/3/library/urllib.parse.html",
+            "phishing_probability": 0.9999,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 9.721999
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Phishing",
+            "phishing_probability": 0.9999,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 9.721999
+          },
+          {
+            "url": "https://stackoverflow.com/questions/12345/example",
+            "phishing_probability": 0.9999,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 9.721999
+          }
+        ],
+        "phishing_style_urls": [
+          {
+            "url": "https://secure-paypa1-login.example.xyz/account/verify",
+            "phishing_probability": 0.9999,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 9.721999
+          },
+          {
+            "url": "http://192.0.2.10/login/confirm-password",
+            "phishing_probability": 0.9999,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 9.721999
+          },
+          {
+            "url": "https://paypal.verify.example.top/auth/update",
+            "phishing_probability": 0.9999,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 9.721999
+          },
+          {
+            "url": "https://xn--pple-43d.com/signin/billing",
+            "phishing_probability": 0.9999,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 9.721999
+          }
+        ]
+      }
+    },
+    "hgb_regularized_subsampled": {
+      "name": "hgb_regularized_subsampled",
+      "test_metrics": {
+        "accuracy": 0.9985,
+        "precision": 0.9999,
+        "recall": 0.9971,
+        "f1_score": 0.9985,
+        "roc_auc": 0.9991,
+        "pr_auc": 0.9993,
+        "false_positive_rate": 0.0001,
+        "false_negative_rate": 0.0029,
+        "confusion_matrix": [
+          [
+            7998,
+            1
+          ],
+          [
+            22,
+            7466
+          ]
+        ]
+      },
+      "classification_report": {
+        "legitimate": {
+          "precision": 0.9972568578553616,
+          "recall": 0.9998749843730467,
+          "f1-score": 0.9985642050065547,
+          "support": 7999.0
+        },
+        "phishing": {
+          "precision": 0.9998660774072586,
+          "recall": 0.9970619658119658,
+          "f1-score": 0.9984620528251421,
+          "support": 7488.0
+        },
+        "accuracy": 0.998514883450636,
+        "macro avg": {
+          "precision": 0.9985614676313102,
+          "recall": 0.9984684750925062,
+          "f1-score": 0.9985131289158484,
+          "support": 15487.0
+        },
+        "weighted avg": {
+          "precision": 0.9985184214896746,
+          "recall": 0.998514883450636,
+          "f1-score": 0.9985148141926838,
+          "support": 15487.0
+        }
+      },
+      "pr_curve_sample": [
+        {
+          "precision": 0.4835,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.5476,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.596,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.6489,
+          "recall": 0.9996
+        },
+        {
+          "precision": 0.7217,
+          "recall": 0.9987
+        },
+        {
+          "precision": 0.7974,
+          "recall": 0.9984
+        },
+        {
+          "precision": 0.8877,
+          "recall": 0.9977
+        },
+        {
+          "precision": 0.9732,
+          "recall": 0.9975
+        },
+        {
+          "precision": 1.0,
+          "recall": 0.9346
+        },
+        {
+          "precision": 1.0,
+          "recall": 0.8177
+        },
+        {
+          "precision": 1.0,
+          "recall": 0.0
+        }
+      ],
+      "threshold_sweep": [
+        {
+          "threshold": 0.2,
+          "precision": 0.9987,
+          "recall": 0.9973,
+          "f1_score": 0.998,
+          "fpr": 0.0013,
+          "fnr": 0.0027,
+          "fp": 10,
+          "fn": 20
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.9997,
+          "recall": 0.9972,
+          "f1_score": 0.9985,
+          "fpr": 0.0003,
+          "fnr": 0.0028,
+          "fp": 2,
+          "fn": 21
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.9999,
+          "recall": 0.9972,
+          "f1_score": 0.9985,
+          "fpr": 0.0001,
+          "fnr": 0.0028,
+          "fp": 1,
+          "fn": 21
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.9999,
+          "recall": 0.9971,
+          "f1_score": 0.9985,
+          "fpr": 0.0001,
+          "fnr": 0.0029,
+          "fp": 1,
+          "fn": 22
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.9999,
+          "recall": 0.9967,
+          "f1_score": 0.9983,
+          "fpr": 0.0001,
+          "fnr": 0.0033,
+          "fp": 1,
+          "fn": 25
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.9999,
+          "recall": 0.9964,
+          "f1_score": 0.9981,
+          "fpr": 0.0001,
+          "fnr": 0.0036,
+          "fp": 1,
+          "fn": 27
+        },
+        {
+          "threshold": 0.8,
+          "precision": 1.0,
+          "recall": 0.9963,
+          "f1_score": 0.9981,
+          "fpr": 0.0,
+          "fnr": 0.0037,
+          "fp": 0,
+          "fn": 28
+        }
+      ],
+      "risk_policy_buckets": {
+        "low_risk_0_29": {
+          "total": 8018,
+          "actual_legitimate": 7997,
+          "actual_phishing": 21
+        },
+        "suspicious_30_69": {
+          "total": 7,
+          "actual_legitimate": 1,
+          "actual_phishing": 6
+        },
+        "high_risk_70_100": {
+          "total": 7462,
+          "actual_legitimate": 1,
+          "actual_phishing": 7461
+        }
+      },
+      "error_analysis": {
+        "explainer_method": "hgb_tree_path_saabas",
+        "max_additivity_error": 0.0,
+        "false_positive_count": 1,
+        "false_negative_count": 22,
+        "fp_path_length_gt0_rate": 0.0,
+        "fn_path_length_eq0_rate": 1.0,
+        "fn_has_https_rate": 1.0,
+        "fn_common_tld_rate": 0.6818,
+        "mean_abs_contributions": [
+          {
+            "feature": "path_length",
+            "mean_abs_contribution": 27.76418
+          },
+          {
+            "feature": "subdomain_count",
+            "mean_abs_contribution": 15.31584
+          },
+          {
+            "feature": "path_depth",
+            "mean_abs_contribution": 12.55468
+          },
+          {
+            "feature": "url_length",
+            "mean_abs_contribution": 6.46592
+          },
+          {
+            "feature": "url_entropy",
+            "mean_abs_contribution": 4.87359
+          },
+          {
+            "feature": "tld_length",
+            "mean_abs_contribution": 4.52793
+          },
+          {
+            "feature": "digit_ratio",
+            "mean_abs_contribution": 3.60871
+          },
+          {
+            "feature": "hostname_length",
+            "mean_abs_contribution": 3.58519
+          },
+          {
+            "feature": "longest_token_length",
+            "mean_abs_contribution": 3.5153
+          },
+          {
+            "feature": "has_https",
+            "mean_abs_contribution": 2.74582
+          },
+          {
+            "feature": "brand_min_edit_distance",
+            "mean_abs_contribution": 2.64258
+          },
+          {
+            "feature": "has_http",
+            "mean_abs_contribution": 2.41896
+          }
+        ]
+      },
+      "sample_false_positives": [
+        {
+          "redacted_url": "https://najlepsieonlinekasino.casino",
+          "actual_label": 0,
+          "phishing_probability": 0.7191,
+          "risk_score": 72,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -43.2924
+            },
+            {
+              "feature": "url_length",
+              "contribution": 35.6142
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": -26.3684
+            },
+            {
+              "feature": "hostname_length",
+              "contribution": 21.2994
+            }
+          ]
+        }
+      ],
+      "sample_false_negatives": [
+        {
+          "redacted_url": "https://allegro.qgisai.cn",
+          "actual_label": 1,
+          "phishing_probability": 0.4911,
+          "risk_score": 49,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -65.275
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": 59.1517
+            },
+            {
+              "feature": "tld_length",
+              "contribution": -25.2467
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -16.5445
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://baltex.sbs",
+          "actual_label": 1,
+          "phishing_probability": 0.0019,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -36.4114
+            },
+            {
+              "feature": "tld_length",
+              "contribution": 18.0074
+            },
+            {
+              "feature": "tld_is_suspicious",
+              "contribution": 15.8919
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -15.5627
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://atualizarclientepj.digital",
+          "actual_label": 1,
+          "phishing_probability": 0.2546,
+          "risk_score": 25,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -44.7801
+            },
+            {
+              "feature": "url_length",
+              "contribution": 37.4879
+            },
+            {
+              "feature": "tld_length",
+              "contribution": 24.3211
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": -21.7563
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://gtpd8.com",
+          "actual_label": 1,
+          "phishing_probability": 0.0011,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -38.3368
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -16.1177
+            },
+            {
+              "feature": "digit_ratio",
+              "contribution": 12.7948
+            },
+            {
+              "feature": "tld_length",
+              "contribution": 8.5647
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://section-prime.com",
+          "actual_label": 1,
+          "phishing_probability": 0.0043,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -41.1436
+            },
+            {
+              "feature": "url_length",
+              "contribution": 16.6662
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -15.9787
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": -11.0365
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://mnbfghd.co",
+          "actual_label": 1,
+          "phishing_probability": 0.0084,
+          "risk_score": 1,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -36.9805
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -15.9254
+            },
+            {
+              "feature": "longest_token_length",
+              "contribution": 10.0735
+            },
+            {
+              "feature": "brand_min_edit_distance",
+              "contribution": 8.4908
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://cmomssc.co",
+          "actual_label": 1,
+          "phishing_probability": 0.0036,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -36.3545
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -15.3117
+            },
+            {
+              "feature": "longest_token_length",
+              "contribution": 11.3479
+            },
+            {
+              "feature": "url_entropy",
+              "contribution": -11.1494
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://grandysabroad.com",
+          "actual_label": 1,
+          "phishing_probability": 0.0027,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -39.4775
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -17.543
+            },
+            {
+              "feature": "url_length",
+              "contribution": 13.7657
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": -11.4132
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://zookingdoms.com",
+          "actual_label": 1,
+          "phishing_probability": 0.0013,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -39.3122
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -15.1656
+            },
+            {
+              "feature": "url_length",
+              "contribution": 11.7375
+            },
+            {
+              "feature": "tld_length",
+              "contribution": 8.6919
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://ne12pjempresa.com",
+          "actual_label": 1,
+          "phishing_probability": 0.0013,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -42.3149
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -18.5978
+            },
+            {
+              "feature": "url_length",
+              "contribution": 16.588
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": -12.2952
+            }
+          ]
+        }
+      ],
+      "ood_stress_check": {
+        "benign_deep_urls": [
+          {
+            "url": "https://github.com/scikit-learn/scikit-learn/issues",
+            "phishing_probability": 0.9998,
+            "risk_score": 100,
+            "top_feature": "subdomain_count",
+            "top_contribution": -16.636314
+          },
+          {
+            "url": "https://docs.python.org/3/library/urllib.parse.html",
+            "phishing_probability": 0.9999,
+            "risk_score": 100,
+            "top_feature": "subdomain_count",
+            "top_contribution": 28.08764
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Phishing",
+            "phishing_probability": 0.9999,
+            "risk_score": 100,
+            "top_feature": "subdomain_count",
+            "top_contribution": 29.287954
+          },
+          {
+            "url": "https://stackoverflow.com/questions/12345/example",
+            "phishing_probability": 0.9998,
+            "risk_score": 100,
+            "top_feature": "subdomain_count",
+            "top_contribution": -16.781426
+          }
+        ],
+        "phishing_style_urls": [
+          {
+            "url": "https://secure-paypa1-login.example.xyz/account/verify",
+            "phishing_probability": 0.9999,
+            "risk_score": 100,
+            "top_feature": "subdomain_count",
+            "top_contribution": 28.03213
+          },
+          {
+            "url": "http://192.0.2.10/login/confirm-password",
+            "phishing_probability": 0.9999,
+            "risk_score": 100,
+            "top_feature": "subdomain_count",
+            "top_contribution": -17.010888
+          },
+          {
+            "url": "https://paypal.verify.example.top/auth/update",
+            "phishing_probability": 0.9999,
+            "risk_score": 100,
+            "top_feature": "subdomain_count",
+            "top_contribution": 29.232444
+          },
+          {
+            "url": "https://xn--pple-43d.com/signin/billing",
+            "phishing_probability": 0.9998,
+            "risk_score": 100,
+            "top_feature": "subdomain_count",
+            "top_contribution": -16.773684
+          }
+        ]
+      }
+    },
+    "xgboost_treeshap": {
+      "name": "xgboost_treeshap",
+      "test_metrics": {
+        "accuracy": 0.9985,
+        "precision": 0.9999,
+        "recall": 0.9971,
+        "f1_score": 0.9985,
+        "roc_auc": 0.999,
+        "pr_auc": 0.9993,
+        "false_positive_rate": 0.0001,
+        "false_negative_rate": 0.0029,
+        "confusion_matrix": [
+          [
+            7998,
+            1
+          ],
+          [
+            22,
+            7466
+          ]
+        ]
+      },
+      "classification_report": {
+        "legitimate": {
+          "precision": 0.9972568578553616,
+          "recall": 0.9998749843730467,
+          "f1-score": 0.9985642050065547,
+          "support": 7999.0
+        },
+        "phishing": {
+          "precision": 0.9998660774072586,
+          "recall": 0.9970619658119658,
+          "f1-score": 0.9984620528251421,
+          "support": 7488.0
+        },
+        "accuracy": 0.998514883450636,
+        "macro avg": {
+          "precision": 0.9985614676313102,
+          "recall": 0.9984684750925062,
+          "f1-score": 0.9985131289158484,
+          "support": 15487.0
+        },
+        "weighted avg": {
+          "precision": 0.9985184214896746,
+          "recall": 0.998514883450636,
+          "f1-score": 0.9985148141926838,
+          "support": 15487.0
+        }
+      },
+      "pr_curve_sample": [
+        {
+          "precision": 0.4835,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.5355,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.577,
+          "recall": 0.9999
+        },
+        {
+          "precision": 0.6249,
+          "recall": 0.9995
+        },
+        {
+          "precision": 0.6825,
+          "recall": 0.9988
+        },
+        {
+          "precision": 0.7462,
+          "recall": 0.9987
+        },
+        {
+          "precision": 0.8241,
+          "recall": 0.9981
+        },
+        {
+          "precision": 0.9129,
+          "recall": 0.9976
+        },
+        {
+          "precision": 0.9965,
+          "recall": 0.9973
+        },
+        {
+          "precision": 1.0,
+          "recall": 0.5795
+        },
+        {
+          "precision": 1.0,
+          "recall": 0.0
+        }
+      ],
+      "threshold_sweep": [
+        {
+          "threshold": 0.2,
+          "precision": 0.9993,
+          "recall": 0.9973,
+          "f1_score": 0.9983,
+          "fpr": 0.0006,
+          "fnr": 0.0027,
+          "fp": 5,
+          "fn": 20
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.9995,
+          "recall": 0.9973,
+          "f1_score": 0.9984,
+          "fpr": 0.0005,
+          "fnr": 0.0027,
+          "fp": 4,
+          "fn": 20
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.9996,
+          "recall": 0.9972,
+          "f1_score": 0.9984,
+          "fpr": 0.0004,
+          "fnr": 0.0028,
+          "fp": 3,
+          "fn": 21
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.9999,
+          "recall": 0.9971,
+          "f1_score": 0.9985,
+          "fpr": 0.0001,
+          "fnr": 0.0029,
+          "fp": 1,
+          "fn": 22
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.9999,
+          "recall": 0.9965,
+          "f1_score": 0.9982,
+          "fpr": 0.0001,
+          "fnr": 0.0035,
+          "fp": 1,
+          "fn": 26
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.9999,
+          "recall": 0.9964,
+          "f1_score": 0.9981,
+          "fpr": 0.0001,
+          "fnr": 0.0036,
+          "fp": 1,
+          "fn": 27
+        },
+        {
+          "threshold": 0.8,
+          "precision": 1.0,
+          "recall": 0.996,
+          "f1_score": 0.998,
+          "fpr": 0.0,
+          "fnr": 0.004,
+          "fp": 0,
+          "fn": 30
+        }
+      ],
+      "risk_policy_buckets": {
+        "low_risk_0_29": {
+          "total": 8015,
+          "actual_legitimate": 7995,
+          "actual_phishing": 20
+        },
+        "suspicious_30_69": {
+          "total": 10,
+          "actual_legitimate": 3,
+          "actual_phishing": 7
+        },
+        "high_risk_70_100": {
+          "total": 7462,
+          "actual_legitimate": 1,
+          "actual_phishing": 7461
+        }
+      },
+      "error_analysis": {
+        "explainer_method": "xgboost_treeshap",
+        "max_additivity_error": 5.72e-06,
+        "false_positive_count": 1,
+        "false_negative_count": 22,
+        "fp_path_length_gt0_rate": 0.0,
+        "fn_path_length_eq0_rate": 1.0,
+        "fn_has_https_rate": 1.0,
+        "fn_common_tld_rate": 0.6818,
+        "mean_abs_contributions": [
+          {
+            "feature": "path_length",
+            "mean_abs_contribution": 4.37437
+          },
+          {
+            "feature": "path_depth",
+            "mean_abs_contribution": 1.21016
+          },
+          {
+            "feature": "subdomain_count",
+            "mean_abs_contribution": 0.7622
+          },
+          {
+            "feature": "url_length",
+            "mean_abs_contribution": 0.68873
+          },
+          {
+            "feature": "tld_length",
+            "mean_abs_contribution": 0.43388
+          },
+          {
+            "feature": "dot_count",
+            "mean_abs_contribution": 0.34581
+          },
+          {
+            "feature": "hostname_length",
+            "mean_abs_contribution": 0.29571
+          },
+          {
+            "feature": "url_entropy",
+            "mean_abs_contribution": 0.26154
+          },
+          {
+            "feature": "tld_is_common_legit",
+            "mean_abs_contribution": 0.25982
+          },
+          {
+            "feature": "hostname_entropy",
+            "mean_abs_contribution": 0.20503
+          },
+          {
+            "feature": "brand_max_similarity",
+            "mean_abs_contribution": 0.14785
+          },
+          {
+            "feature": "brand_min_edit_distance",
+            "mean_abs_contribution": 0.14751
+          }
+        ]
+      },
+      "sample_false_positives": [
+        {
+          "redacted_url": "https://najlepsieonlinekasino.casino",
+          "actual_label": 0,
+          "phishing_probability": 0.7557,
+          "risk_score": 76,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -2.3994
+            },
+            {
+              "feature": "url_length",
+              "contribution": 1.8672
+            },
+            {
+              "feature": "tld_length",
+              "contribution": 0.8117
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": -0.7449
+            }
+          ]
+        }
+      ],
+      "sample_false_negatives": [
+        {
+          "redacted_url": "https://baltex.sbs",
+          "actual_label": 1,
+          "phishing_probability": 0.0057,
+          "risk_score": 1,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -2.8621
+            },
+            {
+              "feature": "url_length",
+              "contribution": -1.2783
+            },
+            {
+              "feature": "tld_is_suspicious",
+              "contribution": 0.9865
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -0.6297
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://atualizarclientepj.digital",
+          "actual_label": 1,
+          "phishing_probability": 0.3601,
+          "risk_score": 36,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -2.5624
+            },
+            {
+              "feature": "tld_length",
+              "contribution": 1.5491
+            },
+            {
+              "feature": "url_length",
+              "contribution": 1.2069
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": -0.6604
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://gtpd8.com",
+          "actual_label": 1,
+          "phishing_probability": 0.0006,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -3.0092
+            },
+            {
+              "feature": "url_length",
+              "contribution": -1.378
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": -0.7676
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -0.6626
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://section-prime.com",
+          "actual_label": 1,
+          "phishing_probability": 0.0027,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -2.9541
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": -0.7418
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -0.5989
+            },
+            {
+              "feature": "brand_max_similarity",
+              "contribution": -0.5931
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://mnbfghd.co",
+          "actual_label": 1,
+          "phishing_probability": 0.0041,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -2.9516
+            },
+            {
+              "feature": "url_length",
+              "contribution": -1.101
+            },
+            {
+              "feature": "tld_length",
+              "contribution": -0.7249
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -0.6444
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://cmomssc.co",
+          "actual_label": 1,
+          "phishing_probability": 0.007,
+          "risk_score": 1,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -2.9175
+            },
+            {
+              "feature": "url_length",
+              "contribution": -1.165
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -0.6454
+            },
+            {
+              "feature": "brand_max_similarity",
+              "contribution": 0.6275
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://grandysabroad.com",
+          "actual_label": 1,
+          "phishing_probability": 0.0039,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -2.925
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": -0.7972
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -0.6232
+            },
+            {
+              "feature": "dot_count",
+              "contribution": -0.4069
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://zookingdoms.com",
+          "actual_label": 1,
+          "phishing_probability": 0.0014,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -2.9874
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": -0.7817
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -0.6335
+            },
+            {
+              "feature": "url_length",
+              "contribution": -0.5028
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://ne12pjempresa.com",
+          "actual_label": 1,
+          "phishing_probability": 0.0012,
+          "risk_score": 0,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -2.942
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": -0.8244
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -0.6289
+            },
+            {
+              "feature": "hostname_entropy",
+              "contribution": -0.4731
+            }
+          ]
+        },
+        {
+          "redacted_url": "https://suivipersonnalise.com",
+          "actual_label": 1,
+          "phishing_probability": 0.02,
+          "risk_score": 2,
+          "top_contributions": [
+            {
+              "feature": "path_length",
+              "contribution": -2.8081
+            },
+            {
+              "feature": "subdomain_count",
+              "contribution": -0.7338
+            },
+            {
+              "feature": "url_length",
+              "contribution": 0.6057
+            },
+            {
+              "feature": "path_depth",
+              "contribution": -0.5684
+            }
+          ]
+        }
+      ],
+      "ood_stress_check": {
+        "benign_deep_urls": [
+          {
+            "url": "https://github.com/scikit-learn/scikit-learn/issues",
+            "phishing_probability": 0.9999,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 6.231976
+          },
+          {
+            "url": "https://docs.python.org/3/library/urllib.parse.html",
+            "phishing_probability": 1.0,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 5.403248
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Phishing",
+            "phishing_probability": 1.0,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 5.303457
+          },
+          {
+            "url": "https://stackoverflow.com/questions/12345/example",
+            "phishing_probability": 0.9999,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 5.930206
+          }
+        ],
+        "phishing_style_urls": [
+          {
+            "url": "https://secure-paypa1-login.example.xyz/account/verify",
+            "phishing_probability": 1.0,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 4.841777
+          },
+          {
+            "url": "http://192.0.2.10/login/confirm-password",
+            "phishing_probability": 1.0,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 4.458533
+          },
+          {
+            "url": "https://paypal.verify.example.top/auth/update",
+            "phishing_probability": 1.0,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 5.0457
+          },
+          {
+            "url": "https://xn--pple-43d.com/signin/billing",
+            "phishing_probability": 0.9998,
+            "risk_score": 100,
+            "top_feature": "path_length",
+            "top_contribution": 6.141177
+          }
+        ]
+      }
+    }
+  }
+}

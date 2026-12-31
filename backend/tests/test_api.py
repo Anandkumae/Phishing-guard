@@ -51,16 +51,25 @@ def test_health_ok_and_scan_response_schema(temp_settings_with_model: Settings) 
     assert set(data.keys()) >= {
         "url",
         "normalized_url",
+        "hostname",
         "verdict",
+        "risk_level",
         "risk_score",
         "confidence",
         "phishing_probability",
+        "decision_source",
+        "cache_hit",
+        "explanation_method",
         "model_version",
+        "top_contributions",
         "reasons",
         "features",
     }
     assert data["verdict"] in {"legitimate", "suspicious", "phishing"}
+    assert data["risk_level"] in {"low_risk", "suspicious", "high_risk"}
     assert 0 <= data["risk_score"] <= 100
+    assert isinstance(data["reasons"], list) and len(data["reasons"]) >= 1
+    assert {"feature", "explanation"}.issubset(data["reasons"][0].keys())
 
     metrics = client.get("/api/v1/model/metrics")
     assert metrics.status_code == 200

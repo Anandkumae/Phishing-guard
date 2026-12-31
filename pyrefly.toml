@@ -1,0 +1,4 @@
+# Relative import roots for Pyrefly (no absolute/local paths)
+search-path = ["backend", "."]
+project-includes = ["backend", "ml"]
+project-excludes = ["**/__pycache__", ".venv", "ml/datasets"]

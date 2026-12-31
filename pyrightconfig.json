@@ -1,0 +1,5 @@
+{
+  "extraPaths": ["backend", "."],
+  "include": ["backend", "ml"],
+  "exclude": ["**/__pycache__", ".venv", "ml/datasets"]
+}

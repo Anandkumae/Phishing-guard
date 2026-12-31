@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.routes import router as api_router
 from app.core.config import get_settings
+from app.services.cache import ScanCacheService
 from app.services.predictor import PhishingPredictor
 
 logger = logging.getLogger(__name__)
@@ -32,6 +33,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         logger.warning("Model not loaded on startup: %s", predictor.load_error)
 
     app.state.predictor = predictor
+    app.state.cache = ScanCacheService(settings)
     yield
 
 

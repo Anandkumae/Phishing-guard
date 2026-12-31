@@ -42,6 +42,34 @@ def hash_url_sha256(url: str) -> str:
     return hashlib.sha256(url.encode("utf-8", errors="replace")).hexdigest()
 
 
+def redact_url_for_storage(normalized_url: str) -> str:
+    """Strip query parameters, fragments, and userinfo before DB persistence.
+
+    Prevents accidentally logging OAuth tokens, reset codes, or personal data.
+    """
+    from urllib.parse import urlsplit
+
+    try:
+        parts = urlsplit(normalized_url if "://" in normalized_url else f"http://{normalized_url}")
+    except ValueError:
+        return "<invalid-url>"
+
+    scheme = f"{parts.scheme.lower()}://" if "://" in normalized_url and parts.scheme else ""
+    host = (parts.hostname or "").lower().rstrip(".")
+    port_suffix = ""
+    try:
+        if parts.port is not None:
+            is_default = (parts.scheme.lower() == "https" and parts.port == 443) or (
+                parts.scheme.lower() == "http" and parts.port == 80
+            )
+            if not is_default:
+                port_suffix = f":{parts.port}"
+    except ValueError:
+        pass
+    path = parts.path or ""
+    return f"{scheme}{host}{port_suffix}{path}"
+
+
 def verify_admin_api_key(x_api_key: Optional[str] = Header(default=None)) -> None:
     """Placeholder constant-time API key check for upcoming Admin Console endpoints."""
     settings = get_settings()

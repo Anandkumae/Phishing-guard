@@ -1,7 +1,7 @@
 {
-  "model_name": "hist_gradient_boosting",
-  "model_version": "1.0.0",
-  "trained_at": "2026-12-29T10:12:33.378293+00:00",
+  "model_name": "hgb_scheme_agnostic_32",
+  "model_version": "2.0.0",
+  "trained_at": "2026-12-31T08:01:13.964275+00:00",
   "feature_names": [
     "url_length",
     "hostname_length",
@@ -14,8 +14,6 @@
     "hyphen_count",
     "digit_count",
     "digit_ratio",
-    "has_https",
-    "has_http",
     "has_ip",
     "has_at_symbol",
     "has_double_slash_in_path",
@@ -38,30 +36,35 @@
     "longest_token_length",
     "has_prefix_suffix_hyphen_in_domain"
   ],
-  "feature_count": 34,
+  "feature_count": 32,
+  "excluded_features": [
+    "has_https",
+    "has_http"
+  ],
+  "exclusion_reason": "Prevent temporal HTTPS shortcut bias between legacy benign full-URLs and modern HTTPS phishing feeds.",
   "preprocessing": {
     "imputer_strategy": "median",
     "offline_only": true,
     "deduplicate_near": true
   },
-  "threshold": 0.5,
+  "threshold": 0.7,
   "split_strategy": "StratifiedGroupKFold(n_splits=5, group=registrable_domain)",
   "train_test_domain_overlap": 0,
   "random_state": 42,
   "dataset_manifest": {
-    "created_at": "2026-12-29T10:10:31.320837+00:00",
+    "created_at": "2026-12-31T07:47:02.881972+00:00",
     "label_definitions": {
       "0": "legitimate",
       "1": "phishing"
     },
-    "raw_accepted_records": 80394,
-    "conflicting_label_rows_removed": 2,
-    "exact_duplicates_removed": 79,
-    "near_duplicates_removed": 2876,
-    "final_records": 77437,
-    "unique_registrable_domains": 43192,
+    "raw_accepted_records": 86794,
+    "conflicting_label_rows_removed": 0,
+    "exact_duplicates_removed": 6569,
+    "near_duplicates_removed": 3410,
+    "final_records": 76815,
+    "unique_registrable_domains": 25514,
     "class_distribution": {
-      "0": 39995,
+      "0": 39373,
       "1": 37442
     },
     "sources": [
@@ -92,13 +95,26 @@
         "notes": []
       },
       {
-        "source_name": "tranco_top1m",
+        "source_name": "pdd_legitimate_benign",
+        "source_type": "txt",
+        "file_path": "ml/datasets/pdd_legitimate_benign.txt",
+        "label": 0,
+        "collected_at": "2026-12-31",
+        "raw_rows": 36400,
+        "accepted_rows": 36400,
+        "malformed_rows": 0,
+        "missing_url_rows": 0,
+        "invalid_label_rows": 0,
+        "notes": []
+      },
+      {
+        "source_name": "tranco_top1m_root",
         "source_type": "csv",
         "file_path": "ml/datasets/tranco_top1m.csv",
         "label": 0,
         "collected_at": "2026-12-29",
-        "raw_rows": 40000,
-        "accepted_rows": 40000,
+        "raw_rows": 10000,
+        "accepted_rows": 10000,
         "malformed_rows": 0,
         "missing_url_rows": 0,
         "invalid_label_rows": 0,
