@@ -5,6 +5,7 @@ import logging
 from typing import AsyncGenerator
 
 from fastapi import FastAPI, HTTPException, Request, status
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -34,7 +35,13 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
     app.state.predictor = predictor
     app.state.cache = ScanCacheService(settings)
-    yield
+    from app.services.retraining import start_retraining_supervisor
+
+    supervisor_stop = start_retraining_supervisor(settings.database_url)
+    try:
+        yield
+    finally:
+        supervisor_stop.set()
 
 
 def create_app() -> FastAPI:
@@ -51,7 +58,7 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=settings.allowed_origins,
         allow_credentials=True,
-        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["*"],
     )
 
@@ -64,6 +71,7 @@ def create_app() -> FastAPI:
                 "detail": exc.detail,
                 "status_code": exc.status_code,
             },
+            headers=exc.headers,
         )
 
     @app.exception_handler(RequestValidationError)
@@ -72,7 +80,7 @@ def create_app() -> FastAPI:
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             content={
                 "error": "validation_error",
-                "detail": exc.errors(),
+                "detail": jsonable_encoder(exc.errors()),
                 "status_code": status.HTTP_422_UNPROCESSABLE_ENTITY,
             },
         )

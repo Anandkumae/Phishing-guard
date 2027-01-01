@@ -21,10 +21,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List
+from uuid import UUID, uuid4
 
 import joblib
 import numpy as np
@@ -55,6 +57,7 @@ from app.services.feature_extractor import FEATURE_NAMES, extract_features  # no
 from ml.training.dataset_loader import (  # noqa: E402
     build_combined_dataset,
     load_benign_top_sites,
+    load_labeled_csv,
     load_openphish_txt,
     load_phishtank_csv,
     save_dataset_bundle,
@@ -270,8 +273,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Retrain Phishing Guard v2.0.0 with full-URL benign dataset.")
     parser.add_argument("--tranco-max-rows", type=int, default=10000)
     parser.add_argument("--cv-folds", type=int, default=5)
-    parser.add_argument("--promote", action="store_true", help="Promote winning v2 model to ml/artifacts/model.joblib")
     args = parser.parse_args()
+    candidate_id_value = os.environ.get("PHISHING_GUARD_CANDIDATE_ID")
+    candidate_id = str(UUID(candidate_id_value)) if candidate_id_value else str(uuid4())
+    model_version = f"{MODEL_VERSION_V2}-candidate-{candidate_id}"
 
     ds_dir = PROJECT_ROOT / "ml" / "datasets"
     batches = [
@@ -280,11 +285,23 @@ def main() -> None:
         load_benign_top_sites(ds_dir / "pdd_legitimate_benign.txt", source_name="pdd_legitimate_benign"),
         load_benign_top_sites(ds_dir / "tranco_top1m.csv", max_rows=args.tranco_max_rows, source_name="tranco_top1m_root"),
     ]
+    approved_reports = os.environ.get("PHISHING_GUARD_APPROVED_REPORTS")
+    if approved_reports:
+        approved_path = Path(approved_reports)
+        if not approved_path.is_file():
+            raise FileNotFoundError("The approved-report training file is unavailable.")
+        batches.append(
+            load_labeled_csv(
+                approved_path,
+                source_name="admin_reviewed_reports",
+            )
+        )
     ds = build_combined_dataset(batches, deduplicate_near=True)
+    processed_dir = ds_dir / "processed"
     save_dataset_bundle(
         ds,
-        ds_dir / "processed" / "combined_dataset_v2.csv",
-        ds_dir / "processed" / "dataset_manifest_v2.json",
+        processed_dir / f"combined_dataset_candidate_{candidate_id}.csv",
+        processed_dir / f"dataset_manifest_candidate_{candidate_id}.json",
     )
     df = ds.dataframe
     print(
@@ -389,7 +406,7 @@ def main() -> None:
 
     metrics_payload: Dict[str, Any] = {
         "selected_model": selected,
-        "model_version": MODEL_VERSION_V2,
+        "model_version": model_version,
         "trained_at": trained_at,
         "feature_count": len(sel_cols),
         "feature_names": sel_cols,
@@ -408,16 +425,22 @@ def main() -> None:
     eval_dir.mkdir(parents=True, exist_ok=True)
     artifacts_dir.mkdir(parents=True, exist_ok=True)
 
-    (eval_dir / "metrics_v2.json").write_text(json.dumps(metrics_payload, indent=2), encoding="utf-8")
-    (eval_dir / "evaluation_report_v2.md").write_text(_render_report(metrics_payload), encoding="utf-8")
+    (eval_dir / f"metrics_candidate_{candidate_id}.json").write_text(
+        json.dumps(metrics_payload, indent=2),
+        encoding="utf-8",
+    )
+    (eval_dir / f"evaluation_report_candidate_{candidate_id}.md").write_text(
+        _render_report(metrics_payload),
+        encoding="utf-8",
+    )
 
     # Always save standalone v2 artifact
-    v2_path = artifacts_dir / "model_v2.joblib"
+    v2_path = artifacts_dir / f"model_candidate_{model_version}.joblib"
     joblib.dump(
         {
             "pipeline": sel_pipe,
             "model_name": selected,
-            "model_version": MODEL_VERSION_V2,
+            "model_version": model_version,
             "feature_names": sel_cols,
             "threshold": 0.70,
             "trained_at": trained_at,
@@ -425,42 +448,7 @@ def main() -> None:
         v2_path,
     )
 
-    if args.promote:
-        joblib.dump(
-            {
-                "pipeline": sel_pipe,
-                "model_name": selected,
-                "model_version": MODEL_VERSION_V2,
-                "feature_names": sel_cols,
-                "threshold": 0.70,
-                "trained_at": trained_at,
-            },
-            artifacts_dir / "model.joblib",
-        )
-        metadata_payload = {
-            "model_name": selected,
-            "model_version": MODEL_VERSION_V2,
-            "trained_at": trained_at,
-            "feature_names": sel_cols,
-            "feature_count": len(sel_cols),
-            "excluded_features": ["has_https", "has_http"],
-            "exclusion_reason": "Prevent temporal HTTPS shortcut bias between legacy benign full-URLs and modern HTTPS phishing feeds.",
-            "preprocessing": {
-                "imputer_strategy": "median",
-                "offline_only": True,
-                "deduplicate_near": True,
-            },
-            "threshold": 0.70,
-            "split_strategy": split_strategy,
-            "train_test_domain_overlap": int(overlap),
-            "random_state": RANDOM_STATE,
-            "dataset_manifest": ds.manifest,
-        }
-        (artifacts_dir / "model_metadata.json").write_text(json.dumps(metadata_payload, indent=2), encoding="utf-8")
-        (eval_dir / "metrics.json").write_text(json.dumps(metrics_payload, indent=2), encoding="utf-8")
-        print(f"[v2] PROMOTED '{selected}' v{MODEL_VERSION_V2} -> model.joblib, model_metadata.json, metrics.json", flush=True)
-    else:
-        print(f"[v2] Saved '{selected}' v{MODEL_VERSION_V2} -> {v2_path.name}", flush=True)
+    print(f"[v2] Saved candidate '{selected}' v{model_version} -> {v2_path.name}", flush=True)
 
 
 if __name__ == "__main__":

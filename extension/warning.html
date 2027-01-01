@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phishing Guard warning</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="warning-page">
+    <header class="brand">
+      <span class="brand-mark">PG</span>
+      <div><strong>Phishing Guard</strong><small>Navigation paused for review</small></div>
+    </header>
+    <section class="warning-panel">
+      <p class="eyebrow">LINK SAFETY CHECK</p>
+      <h1 id="heading" class="alert">This site may be unsafe</h1>
+      <p id="description">The destination was checked by your configured Phishing Guard backend.</p>
+      <p id="destination"></p>
+      <div id="risk" class="score-row hidden"><span>Risk score</span><strong></strong></div>
+      <ul id="reasons"></ul>
+      <form id="report-form" class="hidden">
+        <label for="reason">What seems incorrect?</label>
+        <textarea id="reason" minlength="3" maxlength="1000" required></textarea>
+        <button class="button secondary" type="submit">Submit report</button>
+      </form>
+      <div id="feedback" class="feedback" role="status"></div>
+      <div class="warning-actions">
+        <button id="leave" class="button primary">Go back</button>
+        <button id="report" class="button secondary hidden">Report result</button>
+        <button id="continue" class="button continue">Continue anyway</button>
+      </div>
+    </section>
+  </main>
+  <script src="warning.js"></script>
+</body>
+</html>

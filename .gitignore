@@ -9,3 +9,5 @@ ml/datasets/*.zip
 ml/datasets/processed/
 ml/artifacts/*.joblib
 *.egg-info/
+admin/node_modules/
+admin/dist/

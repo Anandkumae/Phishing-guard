@@ -18,10 +18,18 @@ from sklearn.pipeline import Pipeline
 from sqlalchemy import inspect, select
 
 from app.core.config import Settings, get_settings
-from app.core.security import redact_url_for_storage
+from app.core.security import hash_password, redact_url_for_storage
 from app.database.session import create_session, get_db, get_engine, init_db, reset_engine
 from app.main import create_app
-from app.models.entities import AuditLog, FalsePositiveReport, ScanHistory
+from app.models.entities import (
+    AdminLoginAttempt,
+    AuditLog,
+    FalsePositiveReport,
+    ModelVersion,
+    RetrainingJob,
+    ScanHistory,
+    User,
+)
 from app.services.cache import ScanCacheService, build_scan_cache_key
 from app.services.explainer import ModelExplainer
 from app.services.feature_extractor import FEATURE_NAMES, extract_features
@@ -149,8 +157,21 @@ def day2_env(tmp_path: Path):
         model_path=model_path,
         metadata_path=metadata_path,
         metrics_path=metrics_path,
+        admin_token_secret="unit-test-token-secret-32-characters",
     )
     init_db(db_url)
+    admin_db = create_session(db_url)
+    admin_db.add(
+        User(
+            email="admin@example.test",
+            username="test-admin",
+            password_hash=hash_password("test-password-123"),
+            role="admin",
+            is_active=True,
+        )
+    )
+    admin_db.commit()
+    admin_db.close()
     fake_redis = FakeRedis()
     cache = ScanCacheService(settings, client=fake_redis)
     predictor = PhishingPredictor(settings)
@@ -173,6 +194,15 @@ def day2_env(tmp_path: Path):
 
     yield client, settings, fake_redis, db_url, predictor
     reset_engine()
+
+
+def _admin_headers(client: TestClient) -> Dict[str, str]:
+    response = client.post(
+        "/api/v1/admin/login",
+        json={"username": "test-admin", "password": "test-password-123"},
+    )
+    assert response.status_code == 200
+    return {"Authorization": f"Bearer {response.json()['access_token']}"}
 
 
 def test_risk_policy_and_confidence_separation() -> None:
@@ -235,6 +265,7 @@ def test_explainer_additivity_and_per_url_reasons(day2_env) -> None:
 
 def test_redis_cache_hits_misses_ttl_and_invalidation(day2_env) -> None:
     client, settings, fake_redis, _, _ = day2_env
+    headers = _admin_headers(client)
     url = "https://example.com/docs?token=should-not-persist"
 
     r1 = client.post("/api/v1/scan", json={"url": url})
@@ -261,10 +292,16 @@ def test_redis_cache_hits_misses_ttl_and_invalidation(day2_env) -> None:
             "reason": "Known compromised domain",
             "created_by": "sec-admin",
         },
+        headers=headers,
     )
     assert ov.status_code == 201
     assert ov.json()["invalidated_cache_keys"] == 1
     assert key not in fake_redis.kv
+    blocklist = client.get("/api/v1/extension/blocklist")
+    assert blocklist.status_code == 200
+    assert blocklist.json()["rules"] == [
+        {"domain": "example.com", "include_subdomains": False}
+    ]
 
     # Subsequent scan returns override_block decision
     r3 = client.post("/api/v1/scan", json={"url": url})
@@ -285,12 +322,13 @@ def test_redis_cache_hits_misses_ttl_and_invalidation(day2_env) -> None:
 
 def test_history_redaction_reports_overrides_and_audit_logs(day2_env) -> None:
     client, _, _, db_url, _ = day2_env
+    headers = _admin_headers(client)
 
     # Scan URL containing sensitive query token
     scan_res = client.post("/api/v1/scan", json={"url": "https://example.org/reset?token=TOP_SECRET"})
     assert scan_res.status_code == 200
 
-    hist = client.get("/api/v1/history?domain=example.org")
+    hist = client.get("/api/v1/history?domain=example.org", headers=headers)
     assert hist.status_code == 200
     body = hist.json()
     assert body["total"] == 1
@@ -321,11 +359,12 @@ def test_history_redaction_reports_overrides_and_audit_logs(day2_env) -> None:
             "reason": "Verified legitimate partner",
             "created_by": "admin@example.org",
         },
+        headers=headers,
     )
     assert ov.status_code == 201
     ov_id = ov.json()["id"]
 
-    listed = client.get("/api/v1/overrides?action=allow")
+    listed = client.get("/api/v1/overrides?action=allow", headers=headers)
     assert listed.status_code == 200
     assert any(row["domain"] == "example.org" for row in listed.json())
 
@@ -339,12 +378,13 @@ def test_history_redaction_reports_overrides_and_audit_logs(day2_env) -> None:
             "reason": "Old incident",
             "expires_at": past,
         },
+        headers=headers,
     )
     assert ov_exp.status_code == 201
     r_exp = client.post("/api/v1/scan", json={"url": "https://expired.example.net"})
     assert r_exp.json()["decision_source"] == "model"
 
-    deleted = client.delete(f"/api/v1/overrides/{ov_id}?actor=admin@example.org")
+    deleted = client.delete(f"/api/v1/overrides/{ov_id}", headers=headers)
     assert deleted.status_code == 200
 
     # Verify DB rows exist and AuditLog captured override lifecycle
@@ -368,6 +408,405 @@ def test_history_redaction_reports_overrides_and_audit_logs(day2_env) -> None:
         "model_versions",
         "audit_logs",
     }.issubset(tables)
+
+
+def test_admin_auth_dashboard_and_report_review(day2_env) -> None:
+    client, settings, _, db_url, predictor = day2_env
+    assert client.get("/api/v1/admin/overview").status_code == 401
+    assert client.get("/api/v1/history").status_code == 401
+    assert client.post(
+        "/api/v1/admin/login",
+        json={"username": "test-admin", "password": "incorrect-password"},
+    ).status_code == 401
+
+    db = create_session(db_url)
+    db.add(
+        User(
+            email="user@example.test",
+            username="regular-user",
+            password_hash=hash_password("regular-password-123"),
+            role="user",
+            is_active=True,
+        )
+    )
+    db.commit()
+    scan = ScanHistory(
+        url_sha256="a" * 64,
+        normalized_domain="flagged.example",
+        url_redacted="https://flagged.example/login",
+        verdict="phishing",
+        risk_level="high_risk",
+        risk_score=92,
+        confidence=0.92,
+        phishing_probability=0.92,
+        model_version="test-2.0.0",
+        reasons_json=[{"feature": "suspicious_tokens", "explanation": "Suspicious URL wording."}],
+        top_contributions_json=[],
+    )
+    db.add(scan)
+    db.commit()
+    scan_id = scan.id
+    db.add(
+        ScanHistory(
+            url_sha256="b" * 64,
+            normalized_domain="second-flagged.example",
+            url_redacted="https://second-flagged.example/login",
+            verdict="suspicious",
+            risk_level="suspicious",
+            risk_score=55,
+            confidence=0.55,
+            phishing_probability=0.55,
+            model_version="test-2.0.0",
+            reasons_json=[],
+            top_contributions_json=[],
+        )
+    )
+    db.commit()
+    db.close()
+    assert client.post(
+        "/api/v1/admin/login",
+        json={"username": "regular-user", "password": "regular-password-123"},
+    ).status_code == 403
+
+    report_response = client.post(
+        "/api/v1/reports/false-positive",
+        json={
+            "url": "https://flagged.example/login",
+            "reported_verdict": "phishing",
+            "user_reason": "Our company owns this login portal.",
+            "scan_id": scan_id,
+        },
+    )
+    assert report_response.status_code == 201
+    unreviewed_report = client.post(
+        "/api/v1/reports/false-positive",
+        json={
+            "url": "https://second-flagged.example/account",
+            "reported_verdict": "suspicious",
+            "user_reason": "Please review this result.",
+        },
+    )
+    assert unreviewed_report.status_code == 201
+
+    headers = _admin_headers(client)
+    history_first = client.get("/api/v1/history?limit=1&offset=0", headers=headers).json()
+    history_second = client.get("/api/v1/history?limit=1&offset=1", headers=headers).json()
+    assert history_first["total"] == history_second["total"] == 2
+    assert history_first["items"][0]["id"] != history_second["items"][0]["id"]
+    overview = client.get("/api/v1/admin/overview", headers=headers)
+    assert overview.status_code == 200
+    assert overview.json()["total_scans"] == 2
+    assert overview.json()["phishing_detections"] == 1
+    domains = client.get("/api/v1/admin/flagged-domains?limit=1&offset=0", headers=headers)
+    assert domains.json()["total"] == 2
+    assert len(domains.json()["items"]) == 1
+    next_domains = client.get(
+        "/api/v1/admin/flagged-domains?limit=1&offset=1",
+        headers=headers,
+    )
+    assert next_domains.json()["total"] == 2
+    assert next_domains.json()["items"][0]["domain"] != domains.json()["items"][0]["domain"]
+    reports = client.get("/api/v1/admin/reports?status=open", headers=headers)
+    report_id = reports.json()["items"][0]["id"]
+    reviewed = client.patch(
+        f"/api/v1/admin/reports/{report_id}",
+        json={"status": "accepted"},
+        headers=headers,
+    )
+    assert reviewed.status_code == 422
+    reviewed = client.patch(
+        f"/api/v1/admin/reports/{report_id}",
+        json={"status": "accepted", "corrected_verdict": "legitimate"},
+        headers=headers,
+    )
+    assert reviewed.status_code == 200
+    assert reviewed.json()["status"] == "accepted"
+    assert reviewed.json()["corrected_verdict"] == "legitimate"
+    assert reviewed.json()["updated_at"] is not None
+    accepted_reports = client.get(
+        "/api/v1/admin/reports?status=accepted",
+        headers=headers,
+    ).json()
+    assert accepted_reports["items"][0]["corrected_verdict"] == "legitimate"
+
+
+    first_report_page = client.get(
+        "/api/v1/admin/reports?limit=1&offset=0",
+        headers=headers,
+    ).json()
+    second_report_page = client.get(
+        "/api/v1/admin/reports?limit=1&offset=1",
+        headers=headers,
+    ).json()
+    assert first_report_page["total"] == second_report_page["total"] == 2
+    assert first_report_page["items"][0]["id"] != second_report_page["items"][0]["id"]
+    from app.services.retraining import _write_approved_reports
+
+    approved_reports = settings.model_path.parent / "approved_reports.csv"
+    assert _write_approved_reports(db_url, approved_reports) == 1
+    approved_report_data = approved_reports.read_text(encoding="utf-8")
+    assert "https://second-flagged.example/account" in approved_report_data
+    assert "https://flagged.example/login" not in approved_report_data
+
+    weak_artifact = settings.model_path.parent / "model_candidate_weak.joblib"
+    weak_artifact.write_bytes(b"candidate is rejected before loading")
+    db = create_session(db_url)
+    db.add(
+        ModelVersion(
+            version="candidate-weak",
+            model_name="weak_candidate",
+            artifact_path=str(weak_artifact),
+            is_active=False,
+            metrics_json={"test_metrics": {"f1_score": 0.1, "recall": 0.1}},
+            threshold_config_json={},
+        )
+    )
+    db.commit()
+    candidate_id = db.execute(
+        select(ModelVersion).where(ModelVersion.version == "candidate-weak")
+    ).scalar_one().id
+    db.close()
+    active_artifact = settings.model_path.read_bytes()
+    activation = client.post(
+        f"/api/v1/admin/models/{candidate_id}/activate",
+        headers=headers,
+    )
+    assert activation.status_code == 409
+    assert settings.model_path.read_bytes() == active_artifact
+
+    approved_path = settings.model_path.parent / "model_candidate_approved.joblib"
+    joblib.dump(
+        {
+            "pipeline": predictor.pipeline,
+            "model_name": "approved_candidate",
+            "model_version": "candidate-approved",
+            "feature_names": FEATURE_NAMES,
+            "threshold": 0.5,
+            "trained_at": "2027-01-01T00:00:00+00:00",
+        },
+        approved_path,
+    )
+    db = create_session(db_url)
+    db.add(
+        ModelVersion(
+            version="candidate-approved",
+            model_name="approved_candidate",
+            artifact_path=str(approved_path),
+            is_active=False,
+            metrics_json=predictor.get_metrics(),
+            threshold_config_json={"threshold": 0.5},
+            trained_at=datetime.now(timezone.utc),
+        )
+    )
+    db.commit()
+    approved_id = db.execute(
+        select(ModelVersion).where(ModelVersion.version == "candidate-approved")
+    ).scalar_one().id
+    db.close()
+    activated = client.post(
+        f"/api/v1/admin/models/{approved_id}/activate",
+        headers=headers,
+    )
+    assert activated.status_code == 200
+    assert activated.json()["status"] == "active"
+    current_model = client.get("/api/v1/admin/models", headers=headers).json()
+    assert current_model["active_model"]["version"] == "candidate-approved"
+    assert (settings.model_path.parent / "model_archive_test-2.0.0.joblib").is_file()
+
+
+def test_admin_password_change_verifies_current_password_and_audits(day2_env) -> None:
+    client, _, _, db_url, _ = day2_env
+    assert client.patch(
+        "/api/v1/admin/password",
+        json={
+            "current_password": "test-password-123",
+            "new_password": "replacement-password-987",
+        },
+    ).status_code == 401
+
+    headers = _admin_headers(client)
+    wrong_current = client.patch(
+        "/api/v1/admin/password",
+        json={
+            "current_password": "incorrect-password",
+            "new_password": "replacement-password-987",
+        },
+        headers=headers,
+    )
+    assert wrong_current.status_code == 400
+
+    unchanged_password = client.patch(
+        "/api/v1/admin/password",
+        json={
+            "current_password": "test-password-123",
+            "new_password": "test-password-123",
+        },
+        headers=headers,
+    )
+    assert unchanged_password.status_code == 400
+
+    weak_password = client.patch(
+        "/api/v1/admin/password",
+        json={
+            "current_password": "test-password-123",
+            "new_password": "short",
+        },
+        headers=headers,
+    )
+    assert weak_password.status_code == 422
+
+    changed = client.patch(
+        "/api/v1/admin/password",
+        json={
+            "current_password": "test-password-123",
+            "new_password": "replacement-password-987",
+        },
+        headers=headers,
+    )
+    assert changed.status_code == 200
+    assert client.post(
+        "/api/v1/admin/login",
+        json={"username": "test-admin", "password": "test-password-123"},
+    ).status_code == 401
+    assert client.post(
+        "/api/v1/admin/login",
+        json={"username": "test-admin", "password": "replacement-password-987"},
+    ).status_code == 200
+
+    db = create_session(db_url)
+    try:
+        password_change_logs = db.execute(
+            select(AuditLog).where(AuditLog.action == "admin_password_change")
+        ).scalars().all()
+        assert len(password_change_logs) == 1
+        assert password_change_logs[0].details_json == {}
+    finally:
+        db.close()
+
+
+def test_retraining_request_is_audited_before_worker_start(day2_env, monkeypatch) -> None:
+    client, _, _, db_url, _ = day2_env
+    headers = _admin_headers(client)
+    import app.services.retraining as retraining
+
+    started: list[str] = []
+
+    def fake_start(job_id: str, _: str) -> dict:
+        started.append(job_id)
+        return {"id": job_id, "status": "queued"}
+
+    monkeypatch.setattr(retraining, "start_retraining", fake_start)
+    response = client.post(
+        "/api/v1/admin/retraining",
+        json={"reason": "Validate staged training control flow."},
+        headers=headers,
+    )
+    assert response.status_code == 202
+    job_id = response.json()["id"]
+    assert started == [job_id]
+    persisted_status = client.get(
+        f"/api/v1/admin/retraining/{job_id}",
+        headers=headers,
+    )
+    assert persisted_status.status_code == 200
+    assert persisted_status.json()["status"] == "queued"
+    history = client.get("/api/v1/admin/retraining?limit=5", headers=headers)
+    assert history.status_code == 200
+    assert history.json()["items"][0]["id"] == job_id
+
+    db = create_session(db_url)
+    try:
+        assert db.get(RetrainingJob, job_id).reason == "Validate staged training control flow."
+        audit = db.execute(
+            select(AuditLog).where(
+                AuditLog.action == "model_retraining_requested",
+                AuditLog.target_id == job_id,
+            )
+        ).scalar_one()
+        assert audit.details_json["reason"] == "Validate staged training control flow."
+    finally:
+        db.close()
+
+
+def test_retraining_recovery_marks_stale_jobs_and_resumes_queue(day2_env, monkeypatch) -> None:
+    _, _, _, db_url, _ = day2_env
+    import app.services.retraining as retraining
+
+    stale_id = "00000000-0000-4000-8000-000000000001"
+    queued_id = "00000000-0000-4000-8000-000000000002"
+    db = create_session(db_url)
+    db.add_all(
+        [
+            RetrainingJob(
+                id=stale_id,
+                requested_by="security-admin",
+                reason="Interrupted prior run.",
+                status="running",
+                heartbeat_at=datetime.now(timezone.utc) - timedelta(minutes=5),
+            ),
+            RetrainingJob(
+                id=queued_id,
+                requested_by="security-admin",
+                reason="Resume committed queued work.",
+                status="queued",
+            ),
+        ]
+    )
+    db.commit()
+    db.close()
+
+    resumed: list[str] = []
+    monkeypatch.setattr(
+        retraining,
+        "start_retraining",
+        lambda job_id, _: resumed.append(job_id) or {"id": job_id, "status": "queued"},
+    )
+    retraining.recover_retraining_jobs(db_url)
+
+    db = create_session(db_url)
+    try:
+        assert db.get(RetrainingJob, stale_id).status == "failed"
+        assert db.get(RetrainingJob, queued_id).status == "queued"
+        assert resumed == [queued_id]
+    finally:
+        db.close()
+
+
+def test_admin_login_throttling_and_successful_reset(day2_env) -> None:
+    client, _, _, db_url, _ = day2_env
+    for _ in range(4):
+        response = client.post(
+            "/api/v1/admin/login",
+            json={"username": "test-admin", "password": "incorrect-password"},
+        )
+        assert response.status_code == 401
+
+    successful = client.post(
+        "/api/v1/admin/login",
+        json={"username": "test-admin", "password": "test-password-123"},
+    )
+    assert successful.status_code == 200
+
+    for _ in range(5):
+        response = client.post(
+            "/api/v1/admin/login",
+            json={"username": "test-admin", "password": "incorrect-password"},
+        )
+        assert response.status_code == 401
+    limited = client.post(
+        "/api/v1/admin/login",
+        json={"username": "test-admin", "password": "incorrect-password"},
+    )
+    assert limited.status_code == 429
+    assert int(limited.headers["Retry-After"]) > 0
+
+    db = create_session(db_url)
+    try:
+        keys = db.execute(select(AdminLoginAttempt.key_hash)).scalars().all()
+        assert len(keys) == 2
+        assert all("test-admin" not in key for key in keys)
+    finally:
+        db.close()
 
 
 def test_health_reports_redis_status(day2_env) -> None:
@@ -404,7 +843,13 @@ def test_alembic_migration_upgrade_and_downgrade(tmp_path: Path) -> None:
         "false_positive_reports",
         "model_versions",
         "audit_logs",
+        "admin_login_attempts",
+        "retraining_jobs",
     }.issubset(tables)
+    assert "corrected_verdict" in {
+        column["name"]
+        for column in inspect(get_engine(env["DATABASE_URL"])).get_columns("false_positive_reports")
+    }
 
     down = subprocess.run(
         [sys_executable(), "-m", "alembic", "downgrade", "base"],

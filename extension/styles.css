@@ -1,11 +1,56 @@
-/* Day 1 placeholder stylesheet */
-body {
-  font-family: system-ui, sans-serif;
-  width: 260px;
-  margin: 0;
-  padding: 12px;
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e8eef8;
+  background: #0c1422;
+  font-synthesis: none;
 }
-h1 {
-  font-size: 16px;
-  margin: 0 0 8px;
-}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #0c1422; color: #e8eef8; }
+body.popup { width: 360px; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 16px 18px; border-bottom: 1px solid #202d40; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #153d3b; color: #56e0b0; font-size: 12px; font-weight: 800; }
+.brand strong, .brand small { display: block; }
+.brand strong { font-size: 13px; letter-spacing: .01em; }
+.brand small { color: #8290a5; font-size: 11px; margin-top: 2px; }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: #46d3a1; margin-left: auto; box-shadow: 0 0 10px #46d3a177; }
+main { padding: 17px 18px; }
+.eyebrow, .domain-label { color: #8795aa; font-size: 9px; letter-spacing: .13em; font-weight: 700; }
+.status-card { display: flex; gap: 12px; padding: 13px; border: 1px solid #29374a; border-radius: 10px; background: #111d2d; }
+.status-card.safe { border-color: #235d4a; background: #10251f; }
+.status-card.danger, .status-card.error { border-color: #713e43; background: #2a1c25; }
+.status-icon { color: #6de0b0; font-size: 20px; }
+.danger .status-icon, .error .status-icon { color: #ff8189; }
+.status-card strong { display: block; font-size: 12px; line-height: 1.5; }
+.status-card p { color: #9aa8bb; margin: 4px 0 0; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.score-row { display: flex; justify-content: space-between; margin: 18px 0 8px; color: #9ba8bb; font-size: 11px; }
+.score-row strong { color: #f0f4fb; }
+.meter { height: 5px; background: #253247; border-radius: 9px; overflow: hidden; }
+.meter span { display: block; height: 100%; background: linear-gradient(90deg, #41d5a2, #f1ba55, #ff6873); transition: width .25s ease; }
+.domain-label { margin-top: 17px; }
+.domain-label strong { display: block; margin-top: 5px; color: #dce5f2; font-size: 12px; letter-spacing: 0; overflow-wrap: anywhere; }
+h2 { color: #b7c3d3; font-size: 11px; margin: 18px 0 8px; }
+ul { margin: 0 0 15px; padding-left: 18px; color: #bdc9d8; font-size: 11px; line-height: 1.55; }
+li { margin: 5px 0; }
+.button { width: 100%; border: 0; border-radius: 7px; padding: 10px 12px; cursor: pointer; font: inherit; font-size: 11px; font-weight: 700; }
+.button:disabled { opacity: .6; cursor: wait; }
+.primary { background: #37c99a; color: #06231b; }
+.secondary { background: #1c2a3d; color: #dce6f3; border: 1px solid #31435b; }
+.feedback { min-height: 16px; padding-top: 7px; color: #9cadc2; font-size: 10px; }
+.settings { border-top: 1px solid #202d40; padding-top: 12px; color: #8e9db2; font-size: 10px; }
+.settings summary { cursor: pointer; }
+label { display: block; margin: 10px 0 5px; color: #aab8ca; }
+input, textarea { width: 100%; border: 1px solid #304158; border-radius: 6px; background: #0c1523; color: #e7eef8; padding: 9px; font: inherit; font-size: 11px; }
+textarea { min-height: 70px; resize: vertical; margin-bottom: 8px; }
+.settings .button { margin: 8px 0 3px; }
+footer { padding: 12px 18px 15px; color: #68778c; border-top: 1px solid #202d40; font-size: 9px; line-height: 1.5; }
+.warning-page { max-width: 720px; margin: 8vh auto; padding: 24px; }
+.warning-panel { padding: 26px; border: 1px solid #623a45; border-radius: 14px; background: #171d2b; box-shadow: 0 20px 70px #0005; }
+.warning-panel h1 { margin: 0 0 8px; font-size: 24px; }
+.warning-panel .alert { color: #ff8189; }
+.warning-panel p { color: #a8b5c7; line-height: 1.6; overflow-wrap: anywhere; }
+.warning-actions { display: flex; gap: 10px; margin-top: 22px; }
+.warning-actions .button { flex: 1; }
+.warning-panel .button.continue { background: transparent; color: #cbd4e1; border: 1px solid #46546a; }
+.hidden { display: none !important; }

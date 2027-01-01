@@ -1,15 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Phishing Guard</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <div class="container">
-    <h1>Phishing Guard</h1>
-    <p>Day 1 backend &amp; ML foundation ready. Extension UI comes in a later phase.</p>
-  </div>
+<body class="popup">
+  <header class="brand">
+    <span class="brand-mark">PG</span>
+    <div><strong>Phishing Guard</strong><small>Link intelligence</small></div>
+    <span class="live-dot" title="Local backend"></span>
+  </header>
+  <main>
+    <p class="eyebrow">CURRENT PAGE</p>
+    <div id="status" class="status-card">
+      <div class="status-icon">◎</div>
+      <div><strong id="verdict">Ready to check</strong><p id="summary">Check this page before continuing.</p></div>
+    </div>
+    <div id="result" class="hidden">
+      <div class="score-row"><span>Risk score</span><strong id="score">—</strong></div>
+      <div class="meter"><span id="meter-fill"></span></div>
+      <p class="domain-label">DOMAIN <strong id="domain">—</strong></p>
+      <h2>Why this result</h2>
+      <ul id="reasons"></ul>
+      <button id="report-toggle" class="button secondary">Report an incorrect result</button>
+      <form id="report-form" class="hidden">
+        <label for="reason">What seems incorrect?</label>
+        <textarea id="reason" minlength="3" maxlength="1000" required></textarea>
+        <button class="button secondary" type="submit">Submit report</button>
+      </form>
+    </div>
+    <button id="check" class="button primary">Check this page</button>
+    <div id="feedback" role="status" class="feedback"></div>
+    <details class="settings">
+      <summary>Backend connection</summary>
+      <form id="settings-form">
+        <label for="api-base">API origin</label>
+        <input id="api-base" type="url" value="http://127.0.0.1:8000" required>
+        <button class="button secondary" type="submit">Save connection</button>
+      </form>
+    </details>
+  </main>
+  <footer>Checks use your configured Phishing Guard backend. A failed check is never treated as safe.</footer>
   <script src="popup.js"></script>
 </body>
 </html>

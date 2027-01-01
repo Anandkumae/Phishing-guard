@@ -1,0 +1,246 @@
+.table-panel {
+  overflow: hidden;
+  margin-top: 14px;
+}
+
+.table-panel > .panel-heading {
+  padding: 17px 18px 12px;
+}
+
+.table-meta {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 18px;
+  color: var(--color-text-secondary);
+  font-size: 10px;
+}
+
+.table-meta span + span {
+  color: var(--color-text-muted);
+}
+
+.table-toolbar {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 18px 4px;
+}
+
+.table-toolbar label {
+  min-width: 150px;
+}
+
+.table-toolbar label:first-child {
+  flex: 1 1 220px;
+}
+
+.domain-search-row,
+.report-filter-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 18px 0;
+}
+
+.domain-search-row label {
+  width: min(100%, 300px);
+}
+
+.report-filter-row {
+  justify-content: flex-start;
+}
+
+.report-filter-row label {
+  width: min(100%, 220px);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  padding: 11px 14px;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  vertical-align: middle;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr {
+  transition: background-color 120ms ease;
+}
+
+tbody tr:hover {
+  background: rgb(255 255 255 / 3%);
+}
+
+.domain-cell {
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+td small {
+  display: block;
+  max-width: 250px;
+  overflow: hidden;
+  margin-top: 4px;
+  color: var(--color-text-muted);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.verdict {
+  display: inline-flex;
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  text-transform: uppercase;
+}
+
+.verdict-red {
+  background: rgb(240 82 112 / 12%);
+  color: var(--color-danger-text);
+}
+
+.verdict-amber {
+  background: rgb(229 168 59 / 12%);
+  color: var(--color-warning-text);
+}
+
+.verdict-green {
+  background: rgb(39 201 130 / 11%);
+  color: var(--color-safe-text);
+}
+
+.score {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.score small {
+  display: inline;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 8px;
+}
+
+.score-red {
+  color: var(--color-danger-text);
+}
+
+.score-amber {
+  color: var(--color-warning-text);
+}
+
+.score-green {
+  color: var(--color-safe-text);
+}
+
+.reason-cell {
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.pagination > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pagination button {
+  font-size: 10px;
+}
+
+.report-list {
+  padding: 0 18px 18px;
+}
+
+.report-card {
+  padding: 15px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.report-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.report-top > strong {
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.report-top time {
+  margin-left: auto;
+  color: var(--color-text-muted);
+  font-size: 9px;
+}
+
+.report-status {
+  color: var(--color-text-secondary);
+  font-size: 9px;
+  text-transform: capitalize;
+}
+
+.report-card p {
+  margin: 11px 0 5px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.report-actions {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 11px;
+}
+
+.correction-select {
+  width: 140px;
+}
+
+.corrected-label {
+  color: var(--color-safe-text) !important;
+}

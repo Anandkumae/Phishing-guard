@@ -67,8 +67,8 @@ class Settings(BaseSettings):
     # Input safety limits
     max_url_length: int = Field(default=2048, ge=64, le=8192)
 
-    # Optional API key for future protected admin routes
-    admin_api_key: str = ""
+    # Admin bearer-token signing key. Must be set before admin login is enabled.
+    admin_token_secret: str = ""
 
 
 @lru_cache

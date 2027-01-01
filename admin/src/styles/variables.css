@@ -1,0 +1,76 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --color-background: #0b0b0e;
+  --color-sidebar: #101013;
+  --color-surface: #151518;
+  --color-surface-raised: #1b1b20;
+  --color-surface-subtle: #111114;
+  --color-border: #27272d;
+  --color-border-hover: #41414a;
+
+  --color-text-primary: #f3f3f6;
+  --color-text-secondary: #a6a6b0;
+  --color-text-muted: #777782;
+
+  --color-accent: #7655f6;
+  --color-accent-hover: #896fff;
+  --color-accent-strong: #653de3;
+  --color-accent-subtle: #211a37;
+  --color-accent-border: #48377a;
+  --color-accent-text: #c5b8ff;
+
+  --color-safe: #27c982;
+  --color-safe-text: #70e3ad;
+  --color-danger: #f05270;
+  --color-danger-text: #ff91a5;
+  --color-warning: #e5a83b;
+  --color-warning-text: #f0c267;
+  --color-info: #58a8ff;
+
+  --font-display: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --radius-control: 8px;
+  --radius-card: 14px;
+  --radius-card-large: 18px;
+  --shadow-card: 0 12px 32px rgb(0 0 0 / 18%);
+  --focus-ring: 0 0 0 3px rgb(118 85 246 / 28%);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-background: #f4f5f8;
+  --color-sidebar: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f7f7fa;
+  --color-surface-subtle: #f0f1f5;
+  --color-border: #e0e1e8;
+  --color-border-hover: #c5c6d0;
+
+  --color-text-primary: #191a20;
+  --color-text-secondary: #555762;
+  --color-text-muted: #777985;
+
+  --color-accent: #6444df;
+  --color-accent-hover: #5133ce;
+  --color-accent-strong: #4e30c4;
+  --color-accent-subtle: #f0ecff;
+  --color-accent-border: #d9d0ff;
+  --color-accent-text: #5135bd;
+
+  --color-safe: #15965d;
+  --color-safe-text: #087448;
+  --color-danger: #cf3555;
+  --color-danger-text: #b42342;
+  --color-warning: #a76b08;
+  --color-warning-text: #855500;
+  --color-info: #1677c8;
+
+  --shadow-card: 0 8px 24px rgb(20 24 40 / 5%);
+  --focus-ring: 0 0 0 3px rgb(100 68 223 / 20%);
+}

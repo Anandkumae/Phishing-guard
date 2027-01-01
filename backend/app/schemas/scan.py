@@ -3,7 +3,7 @@
 from datetime import datetime
 from typing import Any, Dict, List, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class FeatureContribution(BaseModel):
@@ -124,6 +124,14 @@ class FalsePositiveReportRequest(BaseModel):
     scan_id: Optional[int] = None
     reporter_email: Optional[str] = Field(default=None, max_length=255)
 
+    @field_validator("user_reason")
+    @classmethod
+    def validate_user_reason(cls, value: str) -> str:
+        cleaned = value.strip()
+        if len(cleaned) < 3:
+            raise ValueError("Please provide at least three non-whitespace characters.")
+        return cleaned
+
 
 class FalsePositiveReportResponse(BaseModel):
     """Response payload for POST /api/v1/reports/false-positive."""
@@ -135,6 +143,7 @@ class FalsePositiveReportResponse(BaseModel):
     url_redacted: str
     reported_verdict: str
     user_reason: str
+    corrected_verdict: Optional[str] = None
     status: str
     created_at: datetime
 
@@ -148,6 +157,14 @@ class OverrideCreateRequest(BaseModel):
     include_subdomains: bool = False
     created_by: str = Field(default="admin", min_length=1, max_length=120)
     expires_at: Optional[datetime] = None
+
+    @field_validator("reason")
+    @classmethod
+    def validate_reason(cls, value: str) -> str:
+        cleaned = value.strip()
+        if len(cleaned) < 3:
+            raise ValueError("Reason must contain at least three non-whitespace characters.")
+        return cleaned
 
 
 class OverrideResponse(BaseModel):
@@ -163,6 +180,61 @@ class OverrideResponse(BaseModel):
     updated_at: datetime
     expires_at: Optional[datetime] = None
     invalidated_cache_keys: Optional[int] = None
+
+
+class AdminLoginRequest(BaseModel):
+    username: str = Field(..., min_length=1, max_length=255)
+    password: str = Field(..., min_length=1, max_length=256)
+
+
+class AdminPasswordChangeRequest(BaseModel):
+    current_password: str = Field(..., min_length=1, max_length=256)
+    new_password: str = Field(..., min_length=12, max_length=256)
+
+    @field_validator("new_password")
+    @classmethod
+    def validate_new_password(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("New password cannot be blank.")
+        return value
+
+
+class AdminLoginResponse(BaseModel):
+    access_token: str
+    token_type: Literal["bearer"] = "bearer"
+    expires_in: int
+    username: str
+    role: str
+
+
+class FalsePositiveReviewRequest(BaseModel):
+    status: Literal["reviewed", "dismissed", "accepted"]
+    corrected_verdict: Optional[Literal["legitimate", "phishing"]] = None
+
+    @model_validator(mode="after")
+    def require_label_for_accepted_report(self) -> "FalsePositiveReviewRequest":
+        if self.status == "accepted" and self.corrected_verdict is None:
+            raise ValueError("An analyst-confirmed corrected verdict is required to accept a report.")
+        return self
+
+
+class FalsePositiveReviewResponse(BaseModel):
+    id: int
+    status: str
+    corrected_verdict: Optional[str] = None
+    updated_at: datetime
+
+
+class RetrainingRequest(BaseModel):
+    reason: str = Field(..., min_length=3, max_length=500)
+
+    @field_validator("reason")
+    @classmethod
+    def validate_reason(cls, value: str) -> str:
+        cleaned = value.strip()
+        if len(cleaned) < 3:
+            raise ValueError("Reason must contain at least three non-whitespace characters.")
+        return cleaned
 
 
 class ErrorResponse(BaseModel):
