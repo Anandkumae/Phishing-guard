@@ -9,7 +9,7 @@ Offline ML-based phishing URL detection service with per-URL explainability, ant
 - **Active Model:** `hgb_scheme_agnostic_32` (`v2.0.0`) — 32 scheme-agnostic offline lexical/structural features trained on **76,815 deduplicated public URLs** across **25,514 registrable domains** (0 train/test domain overlap).
 - **Held-Out Metrics:** Accuracy `0.9464` · Precision `0.9563` · Recall `0.9327` · F1 `0.9444` · ROC-AUC `0.9873` · PR-AUC `0.9882` · 5-Fold CV F1 `0.9166 ± 0.0344`.
 - **Explainability:** Per-prediction additive feature contributions (`xgboost_treeshap`, automatic `shap.TreeExplainer` when `shap` is installed, or exact tree-path Saabas decomposition for `HistGradientBoostingClassifier` / `RandomForestClassifier`) translated into plain-English reasons.
-- **Admin API:** PBKDF2 admin passwords, short-lived signed bearer tokens, role checks, audit-logged overrides/report review/model activation, real scan aggregates and model registry.
+- **Admin API:** PBKDF2 admin passwords, short-lived signed bearer tokens, role checks, audit-logged password changes/overrides/report review/model activation, real scan aggregates and model registry.
 - **Extension:** Manifest V3 click interception, warning page with model explanations, false-positive reports, and dynamic block rules for persisted blocklist domains.
 - **Admin console:** React/Vite workspace with an API-backed overview and URL scanner, history, threat domains, overrides, false-positive review, model metrics/versions, staged retraining, and persisted light/dark themes.
 
@@ -100,9 +100,9 @@ After applying migrations, create an administrator explicitly; there is no publi
 
 ```powershell
 # From phishing-guard/backend/
-$env:ADMIN_EMAIL = "admin@example.com"
-$env:ADMIN_USERNAME = "security-admin"
-$env:ADMIN_PASSWORD = "use-a-unique-password-here"
+$env:ADMIN_EMAIL = "your-admin@example.invalid"
+$env:ADMIN_USERNAME = "choose-a-username"
+$env:ADMIN_PASSWORD = "replace-with-a-unique-password"
 python -m app.core.create_admin
 
 # In a second terminal, from phishing-guard/admin/
@@ -110,7 +110,9 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL (normally `http://127.0.0.1:5173`) and sign in. Set `VITE_API_BASE_URL` before starting Vite if the API is not at `http://127.0.0.1:8000`. Configure the same `ADMIN_TOKEN_SECRET` for the API process that serves the dashboard. The dashboard stores its short-lived bearer token in `sessionStorage`.
+Open the Vite URL (normally `http://127.0.0.1:5173`) and sign in. Set `VITE_API_BASE_URL` before starting Vite if the API is not at `http://127.0.0.1:8000`. Configure the same `ADMIN_TOKEN_SECRET` for the API process that serves the dashboard. The dashboard stores its short-lived bearer token in `sessionStorage`. The email, username, and password above are placeholders; use private values through environment variables and never commit real credentials.
+
+To change the signed-in administrator's password, open **Settings → Account security**, enter the current password, then enter and confirm a new password of at least 12 characters. A successful change signs out that browser tab; sign in again with the new password. Other already-issued bearer tokens remain usable until they expire (eight hours by default). To sign out without changing the password, use **Sign out** in the sidebar or **Settings → Session and API**.
 
 ### Chrome extension
 
